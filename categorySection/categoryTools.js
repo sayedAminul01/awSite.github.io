@@ -3,6 +3,14 @@ document.addEventListener('DOMContentLoaded', () => {
     // Tools categories data
     const toolsCategories = [
         {
+            id: 'admission-receipt',
+            title: 'Admission Fee Receipt',
+            icon: 'fa-solid fa-file-invoice',
+            postCount: "Printable A4 admission receipt with authorised signature",
+            description: 'Admission fee receipt generator for computer institutes',
+            url: 'toolsDirectory/admission-receipt.html'
+        },
+        {
             id: 'development-tools',
             title: 'Generate Receipt',
             icon: 'fa-solid fa-receipt',
@@ -62,10 +70,10 @@ document.addEventListener('DOMContentLoaded', () => {
                class="category-card category-${category.id.replace(/\s+/g, '-').toLowerCase()}"
                style="animation-delay: ${index * 0.1}s"
                data-category="${category.id}"
-               aria-label="View ${category.title} category with ${category.postCount} posts">
+               aria-label="Open ${category.title} — ${category.description}">
                 <i class="category-icon ${category.icon}" aria-hidden="true"></i>
                 <h3 class="category-title">${category.title}</h3>
-                <p class="post-count">${category.postCount} posts</p>
+                <p class="post-count">${category.postCount}</p>
             </a>
         `;
     }
@@ -84,14 +92,17 @@ document.addEventListener('DOMContentLoaded', () => {
     renderToolsCategories(toolsCategories);
 
     // Search functionality for tools categories
-    toolsSearchInput.addEventListener('input', (e) => {
-        const searchTerm = e.target.value.toLowerCase();
-        const filteredCategories = toolsCategories.filter(category => 
-            category.title.toLowerCase().includes(searchTerm) ||
-            category.description.toLowerCase().includes(searchTerm)
-        );
-        renderToolsCategories(filteredCategories);
-    });
+    // (the search box is optional on the page, so guard against it being absent)
+    if (toolsSearchInput) {
+        toolsSearchInput.addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            const filteredCategories = toolsCategories.filter(category =>
+                category.title.toLowerCase().includes(searchTerm) ||
+                category.description.toLowerCase().includes(searchTerm)
+            );
+            renderToolsCategories(filteredCategories);
+        });
+    }
 
     // Add hover effect for tools category cards
     toolsCategoriesContainer.addEventListener('mouseover', (e) => {
@@ -122,7 +133,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Add keyboard navigation for tools search
     document.addEventListener('keydown', (e) => {
-        if (e.key === '/' && e.altKey) {
+        if (e.key === '/' && e.altKey && toolsSearchInput) {
             e.preventDefault();
             toolsSearchInput.focus();
         }

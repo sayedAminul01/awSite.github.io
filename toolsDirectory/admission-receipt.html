@@ -1,0 +1,2917 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admission Fee Receipt Generator | Alien Institute of Computer</title>
+    <meta name="description"
+        content="Free admission fee receipt generator for computer institutes. Fill the form, get a professional A4 printable receipt with authorised signature, amount in words and auto balance calculation.">
+    <meta name="keywords"
+        content="admission receipt, fee receipt generator, computer institute receipt, ADCA receipt, DCA fee receipt, A4 printable receipt">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Admission Fee Receipt Generator - Alien Institute of Computer">
+    <meta property="og:description"
+        content="Create a professional, printable A4 admission fee receipt in seconds. Works offline, saves your data in the browser.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://computer.alienweb.in/toolsDirectory/admission-receipt.html">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-RJQN11Y1ST"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-RJQN11Y1ST');
+    </script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #101014;
+            --bg-2: #17171d;
+            --panel: #1c1c23;
+            --panel-2: #23232c;
+            --line: #32323e;
+            --ink: #f2f2f5;
+            --ink-dim: #a9a9b8;
+            --ink-faint: #71717f;
+            --accent: #e95420;
+            --accent-soft: rgba(233, 84, 32, .14);
+            --ok: #3ecf8e;
+            --warn: #ffb020;
+            --danger: #ff5d5d;
+            --radius: 12px;
+
+            /* paper (print) palette */
+            --p-ink: #14141a;
+            --p-dim: #4b4b57;
+            --p-line: #c8c8d2;
+            --p-accent: #e95420;
+            --p-deep: #16213e;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        /* keeps [hidden] working on flex/grid/table rows */
+        [hidden] {
+            display: none !important;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: var(--bg);
+            background-image:
+                radial-gradient(900px 500px at 12% -10%, rgba(233, 84, 32, .10), transparent 60%),
+                radial-gradient(700px 400px at 95% 0%, rgba(60, 120, 220, .10), transparent 55%);
+            background-attachment: fixed;
+            color: var(--ink);
+            font-family: 'Ubuntu', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            font-size: 15px;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        /* ============ TOP BAR ============ */
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            padding: 12px 18px;
+            background: rgba(16, 16, 20, .88);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            letter-spacing: .2px;
+            text-decoration: none;
+        }
+
+        .brand .dot {
+            width: 30px;
+            height: 30px;
+            border-radius: 9px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(140deg, var(--accent), #ff8a5c);
+            color: #fff;
+            font-size: 15px;
+        }
+
+        .brand small {
+            display: block;
+            font-weight: 400;
+            font-size: 11px;
+            color: var(--ink-faint);
+            letter-spacing: .4px;
+        }
+
+        .topbar .spacer {
+            flex: 1;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 15px;
+            border-radius: 10px;
+            border: 1px solid var(--line);
+            background: var(--panel-2);
+            color: var(--ink);
+            font: inherit;
+            font-size: 14px;
+            cursor: pointer;
+            transition: .18s ease;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .btn:hover {
+            border-color: #4a4a5c;
+            background: #2a2a35;
+            transform: translateY(-1px);
+        }
+
+        .btn-primary {
+            background: linear-gradient(140deg, var(--accent), #ff7a4d);
+            border-color: transparent;
+            color: #fff;
+            font-weight: 500;
+            box-shadow: 0 6px 18px rgba(233, 84, 32, .28);
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(140deg, #f5602c, #ff8a5c);
+        }
+
+        .btn[disabled],
+        .btn.is-disabled {
+            opacity: .45;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none;
+        }
+
+        .btn-ghost {
+            background: transparent;
+        }
+
+        .btn-sm {
+            padding: 6px 11px;
+            font-size: 13px;
+            border-radius: 8px;
+        }
+
+        /* ============ LAYOUT ============ */
+        .layout {
+            display: grid;
+            grid-template-columns: minmax(340px, 430px) 1fr;
+            gap: 22px;
+            align-items: start;
+            padding: 22px;
+            max-width: 1720px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 1080px) {
+            .layout {
+                grid-template-columns: 1fr;
+                padding: 16px;
+            }
+        }
+
+        .panel {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+        }
+
+        .form-panel {
+            position: sticky;
+            top: 76px;
+            max-height: calc(100vh - 96px);
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: #3d3d4c transparent;
+        }
+
+        @media (max-width: 1080px) {
+            .form-panel {
+                position: static;
+                max-height: none;
+                overflow: visible;
+            }
+        }
+
+        .form-panel::-webkit-scrollbar {
+            width: 9px;
+        }
+
+        .form-panel::-webkit-scrollbar-thumb {
+            background: #3d3d4c;
+            border-radius: 8px;
+        }
+
+        /* ============ FORM ============ */
+        details.group {
+            border-bottom: 1px solid var(--line);
+        }
+
+        details.group:last-of-type {
+            border-bottom: 0;
+        }
+
+        details.group>summary {
+            list-style: none;
+            cursor: pointer;
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+            user-select: none;
+        }
+
+        details.group>summary::-webkit-details-marker {
+            display: none;
+        }
+
+        details.group>summary i.lead {
+            width: 26px;
+            height: 26px;
+            border-radius: 8px;
+            display: grid;
+            place-items: center;
+            font-size: 12px;
+            background: var(--accent-soft);
+            color: var(--accent);
+        }
+
+        details.group>summary .chev {
+            margin-left: auto;
+            color: var(--ink-faint);
+            font-size: 12px;
+            transition: .2s;
+        }
+
+        details.group[open]>summary .chev {
+            transform: rotate(180deg);
+        }
+
+        details.group>summary:hover {
+            background: var(--panel-2);
+        }
+
+        .group-body {
+            padding: 4px 16px 18px;
+        }
+
+        .field {
+            margin-bottom: 12px;
+        }
+
+        .field label,
+        .lbl {
+            display: block;
+            font-size: 12px;
+            letter-spacing: .3px;
+            text-transform: uppercase;
+            color: var(--ink-dim);
+            margin-bottom: 5px;
+        }
+
+        .req::after {
+            content: " *";
+            color: var(--accent);
+        }
+
+        input[type=text],
+        input[type=date],
+        input[type=number],
+        input[type=tel],
+        input[type=email],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px 12px;
+            background: var(--bg-2);
+            border: 1px solid var(--line);
+            border-radius: 9px;
+            color: var(--ink);
+            font: inherit;
+            font-size: 14px;
+            outline: none;
+            transition: .16s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-soft);
+        }
+
+        input.invalid,
+        textarea.invalid,
+        select.invalid {
+            border-color: var(--danger);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 62px;
+        }
+
+        select option {
+            background: var(--bg-2);
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .row-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+        }
+
+        @media (max-width: 420px) {
+
+            .row,
+            .row-3 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .hint {
+            font-size: 12px;
+            color: var(--ink-faint);
+            margin-top: 5px;
+        }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .chip {
+            padding: 8px 14px;
+            border-radius: 999px;
+            border: 1px solid var(--line);
+            background: var(--bg-2);
+            color: var(--ink-dim);
+            font: inherit;
+            font-size: 14px;
+            cursor: pointer;
+            transition: .16s;
+        }
+
+        .chip:hover {
+            color: var(--ink);
+            border-color: #4a4a5c;
+        }
+
+        .chip.active {
+            background: var(--accent-soft);
+            border-color: var(--accent);
+            color: #ffb191;
+            font-weight: 500;
+        }
+
+        .switch {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 13.5px;
+            color: var(--ink-dim);
+            cursor: pointer;
+            margin-bottom: 9px;
+        }
+
+        .switch input {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--accent);
+            cursor: pointer;
+        }
+
+        .divider {
+            height: 1px;
+            background: var(--line);
+            margin: 16px 0;
+        }
+
+        .mini-title {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: .6px;
+            color: var(--ink-faint);
+            margin: 0 0 10px;
+            font-weight: 500;
+        }
+
+        /* upload tiles */
+        .uploads {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 10px;
+        }
+
+        .upload {
+            border: 1px dashed var(--line);
+            border-radius: 10px;
+            padding: 10px;
+            text-align: center;
+            background: var(--bg-2);
+        }
+
+        .upload .thumb {
+            height: 54px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 7px;
+        }
+
+        .upload .thumb img {
+            max-height: 54px;
+            max-width: 100%;
+            object-fit: contain;
+            background: #fff;
+            border-radius: 4px;
+            padding: 2px;
+        }
+
+        .upload .thumb i {
+            font-size: 20px;
+            color: var(--ink-faint);
+        }
+
+        .upload .nm {
+            font-size: 11.5px;
+            color: var(--ink-dim);
+            margin-bottom: 7px;
+            text-transform: uppercase;
+            letter-spacing: .3px;
+        }
+
+        .upload input[type=file] {
+            display: none;
+        }
+
+        .upload .acts {
+            display: flex;
+            gap: 6px;
+            justify-content: center;
+        }
+
+        /* signature pad */
+        .sigpad-wrap {
+            position: relative;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: #fff;
+            overflow: hidden;
+        }
+
+        #sigPad {
+            display: block;
+            width: 100%;
+            height: 130px;
+            touch-action: none;
+            cursor: crosshair;
+        }
+
+        .sigpad-wrap .baseline {
+            position: absolute;
+            left: 8%;
+            right: 8%;
+            bottom: 26px;
+            border-bottom: 1px dashed #b9b9c6;
+            pointer-events: none;
+        }
+
+        .sigpad-wrap .ph {
+            position: absolute;
+            inset: auto 0 6px 0;
+            text-align: center;
+            font-size: 11.5px;
+            color: #9b9baa;
+            pointer-events: none;
+            letter-spacing: .4px;
+        }
+
+        .sig-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 9px;
+        }
+
+        .status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            padding: 9px 12px;
+            border-radius: 9px;
+            margin-top: 10px;
+        }
+
+        .status.bad {
+            background: rgba(255, 93, 93, .12);
+            border: 1px solid rgba(255, 93, 93, .35);
+            color: #ffabab;
+        }
+
+        .status.good {
+            background: rgba(62, 207, 142, .12);
+            border: 1px solid rgba(62, 207, 142, .32);
+            color: #8fe9c1;
+        }
+
+        /* history */
+        .hist-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-height: 260px;
+            overflow-y: auto;
+        }
+
+        .hist-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 11px;
+            background: var(--bg-2);
+            border: 1px solid var(--line);
+            border-radius: 9px;
+        }
+
+        .hist-item .meta {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .hist-item .meta b {
+            display: block;
+            font-size: 13.5px;
+            font-weight: 500;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .hist-item .meta span {
+            font-size: 11.5px;
+            color: var(--ink-faint);
+        }
+
+        .hist-item .amt {
+            font-size: 13px;
+            color: var(--ok);
+            font-weight: 500;
+        }
+
+        .icon-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 7px;
+            border: 1px solid var(--line);
+            background: var(--panel-2);
+            color: var(--ink-dim);
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .icon-btn:hover {
+            color: var(--ink);
+            border-color: #4a4a5c;
+        }
+
+        .icon-btn.del:hover {
+            color: var(--danger);
+            border-color: rgba(255, 93, 93, .5);
+        }
+
+        .empty {
+            font-size: 13px;
+            color: var(--ink-faint);
+            text-align: center;
+            padding: 16px 8px;
+        }
+
+        /* ============ PREVIEW ============ */
+        .preview-panel {
+            min-width: 0;
+        }
+
+        .preview-head {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+
+        .preview-head h2 {
+            font-size: 15px;
+            font-weight: 500;
+            margin: 0;
+            color: var(--ink-dim);
+        }
+
+        .badge {
+            font-size: 11.5px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            border: 1px solid var(--line);
+            color: var(--ink-faint);
+        }
+
+        .badge.live {
+            color: var(--ok);
+            border-color: rgba(62, 207, 142, .35);
+            background: rgba(62, 207, 142, .09);
+        }
+
+        .paper-wrap {
+            display: flex;
+            justify-content: center;
+        }
+
+        .paper-scale {
+            transform-origin: top center;
+        }
+
+        /* ---- A4 SHEET ---- */
+        .sheet {
+            position: relative;
+            width: 210mm;
+            min-height: 296mm;
+            padding: 11mm 12mm 9mm;
+            background: #fff;
+            color: var(--p-ink);
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, .55);
+            overflow: hidden;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        .sheet.clone {
+            display: none;
+        }
+
+        .sheet .wm {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .sheet .wm span {
+            transform: rotate(-32deg);
+            font-size: 46px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            color: rgba(22, 33, 62, .055);
+            text-align: center;
+            line-height: 1.25;
+            max-width: 80%;
+        }
+
+        .sheet>*:not(.wm):not(.void-stamp) {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* void stamp when unsigned */
+        .void-stamp {
+            position: absolute;
+            inset: 0;
+            display: none;
+            place-items: center;
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        .void-stamp span {
+            transform: rotate(-16deg);
+            border: 5px double #d92b2b;
+            color: #d92b2b;
+            font-weight: 700;
+            font-size: 26px;
+            letter-spacing: 2px;
+            padding: 12px 26px;
+            border-radius: 8px;
+            text-align: center;
+            line-height: 1.35;
+            background: rgba(255, 255, 255, .74);
+        }
+
+        body.unsigned .void-stamp {
+            display: grid;
+        }
+
+        /* header */
+        .sh-head {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 3px solid var(--p-accent);
+            padding-bottom: 8px;
+        }
+
+        .sh-logo {
+            width: 74px;
+            height: 74px;
+            flex: 0 0 74px;
+            border-radius: 8px;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            border: 1px solid var(--p-line);
+            background: #fbfbfd;
+        }
+
+        .sh-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .sh-logo .fallback {
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--p-accent);
+            letter-spacing: 1px;
+        }
+
+        .sh-id {
+            flex: 1;
+            min-width: 0;
+            text-align: center;
+        }
+
+        #pInstName {
+            font-size: 25px;
+            font-weight: 700;
+            letter-spacing: .4px;
+            color: var(--p-deep);
+            line-height: 1.15;
+            text-transform: uppercase;
+            outline: none;
+        }
+
+        #pInstName:focus {
+            background: #fff6f1;
+            box-shadow: 0 0 0 2px var(--p-accent);
+            border-radius: 4px;
+        }
+
+        #pInstTagline {
+            font-size: 11.5px;
+            color: var(--p-accent);
+            font-weight: 500;
+            letter-spacing: .8px;
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
+
+        .sh-contact {
+            font-size: 10.5px;
+            color: var(--p-dim);
+            margin-top: 4px;
+            line-height: 1.55;
+        }
+
+        .sh-contact span+span::before {
+            content: " • ";
+            color: var(--p-line);
+        }
+
+        .sh-photo {
+            width: 26mm;
+            height: 32mm;
+            flex: 0 0 26mm;
+            border: 1px dashed #a9a9b8;
+            border-radius: 3px;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            font-size: 9px;
+            color: #9b9baa;
+            text-align: center;
+            padding: 3px;
+            background: #fdfdff;
+        }
+
+        .sh-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* title strip */
+        .sh-title {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 9px 0 0;
+        }
+
+        .sh-title h1 {
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin: 0;
+            padding: 5px 22px;
+            background: var(--p-deep);
+            color: #fff;
+            border-radius: 3px;
+        }
+
+        .copy-tag {
+            font-size: 9.5px;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            color: var(--p-accent);
+            border: 1px solid var(--p-accent);
+            border-radius: 3px;
+            padding: 3px 8px;
+            text-transform: uppercase;
+        }
+
+        .sh-meta {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 9px;
+            font-size: 12px;
+        }
+
+        .sh-meta .kv b {
+            color: var(--p-deep);
+        }
+
+        .sh-meta .kv .v {
+            font-weight: 700;
+            border-bottom: 1px solid var(--p-line);
+            padding: 0 4px 1px;
+        }
+
+        /* section blocks */
+        .blk {
+            margin-top: 10px;
+            border: 1px solid var(--p-line);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .blk>h3 {
+            margin: 0;
+            font-size: 10.5px;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: #fff;
+            background: var(--p-deep);
+            padding: 4px 10px;
+        }
+
+        .blk-body {
+            padding: 8px 10px;
+        }
+
+        .kv-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px 20px;
+        }
+
+        .kv-grid.full {
+            grid-template-columns: 1fr;
+        }
+
+        .kv-line {
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+            font-size: 12.2px;
+            min-width: 0;
+        }
+
+        .kv-line .k {
+            color: var(--p-dim);
+            flex: 0 0 auto;
+            font-size: 11.5px;
+        }
+
+        .kv-line .val {
+            flex: 1;
+            min-width: 0;
+            font-weight: 500;
+            border-bottom: 1px dotted #b6b6c2;
+            padding-bottom: 1px;
+            word-break: break-word;
+        }
+
+        .kv-line.span2 {
+            grid-column: 1 / -1;
+        }
+
+        /* fee table */
+        table.fee {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12.2px;
+        }
+
+        table.fee th,
+        table.fee td {
+            border: 1px solid var(--p-line);
+            padding: 5px 9px;
+            text-align: left;
+        }
+
+        table.fee thead th {
+            background: #f1f2f6;
+            font-size: 10.5px;
+            letter-spacing: .8px;
+            text-transform: uppercase;
+            color: var(--p-deep);
+        }
+
+        table.fee td.num,
+        table.fee th.num {
+            text-align: right;
+            width: 34mm;
+            font-variant-numeric: tabular-nums;
+        }
+
+        table.fee td.sn {
+            width: 10mm;
+            text-align: center;
+            color: var(--p-dim);
+        }
+
+        table.fee tr.total td {
+            background: #f7f7fa;
+            font-weight: 700;
+        }
+
+        table.fee tr.paid td {
+            background: #eefaf3;
+            font-weight: 700;
+            color: #146c43;
+        }
+
+        table.fee tr.due td {
+            background: #fff2f2;
+            font-weight: 700;
+            color: #b02a2a;
+        }
+
+        .words {
+            margin-top: 7px;
+            font-size: 12px;
+            background: #f7f7fa;
+            border: 1px solid var(--p-line);
+            border-radius: 4px;
+            padding: 5px 9px;
+        }
+
+        .words b {
+            color: var(--p-deep);
+        }
+
+        .pay-line {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 22px;
+            margin-top: 7px;
+            font-size: 12px;
+        }
+
+        .pay-line .k {
+            color: var(--p-dim);
+            font-size: 11.5px;
+        }
+
+        /* terms */
+        .terms {
+            margin-top: 9px;
+            font-size: 9.6px;
+            line-height: 1.6;
+            color: var(--p-dim);
+        }
+
+        .terms b {
+            color: var(--p-ink);
+            display: block;
+            font-size: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 2px;
+        }
+
+        /* signature footer */
+        .sh-foot {
+            margin-top: auto;
+            padding-top: 12px;
+            display: grid;
+            grid-template-columns: 30mm 1fr 1fr;
+            gap: 14px;
+            align-items: end;
+        }
+
+        .qr-box {
+            text-align: center;
+        }
+
+        .qr-box img {
+            width: 25mm;
+            height: 25mm;
+            display: block;
+            margin: 0 auto 3px;
+        }
+
+        .qr-box small {
+            font-size: 8px;
+            color: var(--p-dim);
+            letter-spacing: .3px;
+        }
+
+        .sign-slot {
+            text-align: center;
+        }
+
+        .sign-slot .space {
+            height: 20mm;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding-bottom: 2px;
+        }
+
+        .sign-slot .space img {
+            max-height: 19mm;
+            max-width: 100%;
+            object-fit: contain;
+            mix-blend-mode: multiply;
+        }
+
+        .sign-slot .rule {
+            border-top: 1px solid var(--p-ink);
+            padding-top: 3px;
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: .6px;
+            text-transform: uppercase;
+        }
+
+        .sign-slot .sub {
+            font-size: 9.5px;
+            color: var(--p-dim);
+        }
+
+        .sign-slot .space.seal {
+            position: relative;
+        }
+
+        .sign-slot .seal-img {
+            position: absolute;
+            right: 2mm;
+            bottom: 0;
+            max-height: 20mm;
+            opacity: .92;
+            mix-blend-mode: multiply;
+        }
+
+        .sh-bottom {
+            margin-top: 7px;
+            border-top: 1px dashed var(--p-line);
+            padding-top: 5px;
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 8.8px;
+            color: var(--p-dim);
+        }
+
+        /* ============ PROMO ============ */
+        .promo {
+            max-width: 1720px;
+            margin: 10px auto 0;
+            padding: 34px 22px 10px;
+        }
+
+        .promo-head {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .promo-head h2 {
+            font-size: 26px;
+            margin: 0 0 8px;
+            font-weight: 700;
+        }
+
+        .promo-head h2 span {
+            color: var(--accent);
+        }
+
+        .promo-head p {
+            margin: 0;
+            color: var(--ink-dim);
+            font-size: 14.5px;
+        }
+
+        .promo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 16px;
+        }
+
+        .course-card {
+            position: relative;
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 20px 18px 18px;
+            overflow: hidden;
+            transition: .2s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .course-card::before {
+            content: "";
+            position: absolute;
+            inset: 0 0 auto 0;
+            height: 3px;
+            background: var(--c, var(--accent));
+        }
+
+        .course-card:hover {
+            transform: translateY(-4px);
+            border-color: #4a4a5c;
+            box-shadow: 0 14px 34px rgba(0, 0, 0, .38);
+        }
+
+        .course-card .ic {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            font-size: 19px;
+            color: var(--c, var(--accent));
+            background: color-mix(in srgb, var(--c, var(--accent)) 15%, transparent);
+            margin-bottom: 12px;
+        }
+
+        .course-card h3 {
+            margin: 0 0 6px;
+            font-size: 17px;
+        }
+
+        .course-card p {
+            margin: 0 0 12px;
+            font-size: 13.5px;
+            color: var(--ink-dim);
+            flex: 1;
+        }
+
+        .course-card .tags {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+
+        .course-card .tag {
+            font-size: 11px;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: var(--bg-2);
+            border: 1px solid var(--line);
+            color: var(--ink-faint);
+        }
+
+        .course-card .cta {
+            display: flex;
+            gap: 8px;
+        }
+
+        .course-card .cta a {
+            flex: 1;
+            justify-content: center;
+        }
+
+        .promo-cta {
+            margin: 26px auto 0;
+            max-width: 900px;
+            text-align: center;
+            background: linear-gradient(140deg, rgba(233, 84, 32, .16), rgba(60, 120, 220, .12));
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 26px 22px;
+        }
+
+        .promo-cta h3 {
+            margin: 0 0 8px;
+            font-size: 20px;
+        }
+
+        .promo-cta p {
+            margin: 0 0 16px;
+            color: var(--ink-dim);
+            font-size: 14px;
+        }
+
+        .promo-cta .btns {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .site-foot {
+            text-align: center;
+            padding: 30px 20px 40px;
+            color: var(--ink-faint);
+            font-size: 13px;
+        }
+
+        .site-foot a {
+            color: var(--ink-dim);
+            text-decoration: none;
+        }
+
+        .site-foot a:hover {
+            color: var(--accent);
+        }
+
+        /* toast */
+        .toast {
+            position: fixed;
+            left: 50%;
+            bottom: 26px;
+            transform: translate(-50%, 24px);
+            background: #23232c;
+            border: 1px solid var(--line);
+            color: var(--ink);
+            padding: 11px 18px;
+            border-radius: 10px;
+            font-size: 14px;
+            box-shadow: 0 14px 34px rgba(0, 0, 0, .5);
+            opacity: 0;
+            pointer-events: none;
+            transition: .25s ease;
+            z-index: 99;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translate(-50%, 0);
+        }
+
+        /* ============ PRINT ============ */
+        @page {
+            size: A4;
+            margin: 0;
+        }
+
+        @media print {
+
+            html,
+            body {
+                background: #fff !important;
+                background-image: none !important;
+            }
+
+            .no-print,
+            .toast {
+                display: none !important;
+            }
+
+            .layout {
+                display: block !important;
+                padding: 0 !important;
+                max-width: none !important;
+            }
+
+            .preview-panel {
+                padding: 0 !important;
+            }
+
+            .paper-wrap {
+                display: block !important;
+            }
+
+            .paper-scale {
+                transform: none !important;
+                width: auto !important;
+                height: auto !important;
+            }
+
+            .sheet {
+                box-shadow: none !important;
+                margin: 0 !important;
+                width: 210mm !important;
+                min-height: 296mm !important;
+                break-after: page;
+                page-break-after: always;
+            }
+
+            .sheet.clone {
+                display: flex !important;
+            }
+
+            .sheet:last-of-type {
+                break-after: auto;
+                page-break-after: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ================= TOP BAR ================= -->
+    <header class="topbar no-print">
+        <a class="brand" href="../index.html">
+            <span class="dot"><i class="fa-solid fa-receipt"></i></span>
+            <span>Admission Receipt Generator
+                <small>computer.alienweb.in</small></span>
+        </a>
+        <span class="spacer"></span>
+        <button class="btn btn-sm" id="btnNew" type="button" title="Clear student details and start the next receipt">
+            <i class="fa-solid fa-file-circle-plus"></i> New
+        </button>
+        <button class="btn btn-sm" id="btnSave" type="button" title="Save this receipt to the browser record book">
+            <i class="fa-solid fa-floppy-disk"></i> Save
+        </button>
+        <button class="btn btn-primary" id="btnPrint" type="button">
+            <i class="fa-solid fa-print"></i> Print / Save as PDF
+        </button>
+    </header>
+
+    <main class="layout">
+
+        <!-- ================= FORM ================= -->
+        <section class="panel form-panel no-print" aria-label="Receipt details form">
+
+            <!-- ---- INSTITUTE ---- -->
+            <details class="group" open>
+                <summary><i class="lead fa-solid fa-building-columns"></i> Institute Details <i
+                        class="chev fa-solid fa-chevron-down"></i></summary>
+                <div class="group-body">
+                    <div class="field">
+                        <label for="instName" class="req">Institute Name (shown on header)</label>
+                        <input type="text" id="instName" data-store="inst" value="Alien Institute of Computer"
+                            placeholder="Alien Institute of Computer">
+                        <div class="hint">You can also click the name directly on the receipt to edit it.</div>
+                    </div>
+                    <div class="field">
+                        <label for="instTagline">Tagline / Affiliation</label>
+                        <input type="text" id="instTagline" data-store="inst"
+                            value="Computer Education &amp; Skill Development Centre" placeholder="e.g. Regd. No. ...">
+                    </div>
+                    <div class="field">
+                        <label for="instAddress">Address</label>
+                        <input type="text" id="instAddress" data-store="inst" value="Bajali, Assam, India"
+                            placeholder="Street, Town, District, State">
+                    </div>
+                    <div class="row">
+                        <div class="field">
+                            <label for="instPhone">Phone</label>
+                            <input type="text" id="instPhone" data-store="inst" value="+91 93654 89154">
+                        </div>
+                        <div class="field">
+                            <label for="instEmail">Email</label>
+                            <input type="text" id="instEmail" data-store="inst" value="alienweb332@gmail.com">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="field">
+                            <label for="instWebsite">Website</label>
+                            <input type="text" id="instWebsite" data-store="inst" value="computer.alienweb.in">
+                        </div>
+                        <div class="field">
+                            <label for="instPrefix">Receipt Prefix</label>
+                            <input type="text" id="instPrefix" data-store="inst" value="AIC">
+                        </div>
+                    </div>
+
+                    <div class="divider"></div>
+                    <p class="mini-title">Logo &amp; Student Photo</p>
+                    <div class="uploads">
+                        <div class="upload">
+                            <div class="thumb" id="thLogo"><i class="fa-regular fa-image"></i></div>
+                            <div class="nm">Logo</div>
+                            <div class="acts">
+                                <label class="btn btn-sm" for="fLogo">Upload</label>
+                                <input type="file" id="fLogo" accept="image/*">
+                                <button class="icon-btn del" type="button" data-clear="logoData" title="Remove logo"><i
+                                        class="fa-solid fa-trash"></i></button>
+                            </div>
+                        </div>
+                        <div class="upload">
+                            <div class="thumb" id="thPhoto"><i class="fa-regular fa-user"></i></div>
+                            <div class="nm">Student Photo</div>
+                            <div class="acts">
+                                <label class="btn btn-sm" for="fPhoto">Upload</label>
+                                <input type="file" id="fPhoto" accept="image/*">
+                                <button class="icon-btn del" type="button" data-clear="photoData"
+                                    title="Remove photo"><i class="fa-solid fa-trash"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hint">Leave the photo empty to print a blank box for pasting a passport photo.</div>
+                </div>
+            </details>
+
+            <!-- ---- RECEIPT + STUDENT ---- -->
+            <details class="group" open>
+                <summary><i class="lead fa-solid fa-user-graduate"></i> Student &amp; Receipt <i
+                        class="chev fa-solid fa-chevron-down"></i></summary>
+                <div class="group-body">
+                    <div class="row">
+                        <div class="field">
+                            <label for="rNo">Receipt No.</label>
+                            <input type="text" id="rNo" data-store="rcpt" placeholder="AIC/2026-27/0001">
+                        </div>
+                        <div class="field">
+                            <label for="rDate" class="req">Date</label>
+                            <input type="date" id="rDate" data-store="rcpt">
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="sName" class="req">Student Name</label>
+                        <input type="text" id="sName" data-store="rcpt" placeholder="Full name of the student">
+                    </div>
+                    <div class="row">
+                        <div class="field">
+                            <label for="sGuardian">Father's / Guardian's Name</label>
+                            <input type="text" id="sGuardian" data-store="rcpt" placeholder="Guardian name">
+                        </div>
+                        <div class="field">
+                            <label for="sMobile">Mobile No.</label>
+                            <input type="tel" id="sMobile" data-store="rcpt" placeholder="10-digit mobile">
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="sAddress" class="req">Address</label>
+                        <textarea id="sAddress" data-store="rcpt"
+                            placeholder="Village / Town, P.O., District, State, PIN"></textarea>
+                    </div>
+                    <div class="row">
+                        <div class="field">
+                            <label for="sEnroll">Enrollment / Reg. No.</label>
+                            <input type="text" id="sEnroll" data-store="rcpt" placeholder="Optional">
+                        </div>
+                        <div class="field">
+                            <label for="sDob">Date of Birth</label>
+                            <input type="date" id="sDob" data-store="rcpt">
+                        </div>
+                    </div>
+                </div>
+            </details>
+
+            <!-- ---- COURSE ---- -->
+            <details class="group" open>
+                <summary><i class="lead fa-solid fa-laptop-code"></i> Course Details <i
+                        class="chev fa-solid fa-chevron-down"></i></summary>
+                <div class="group-body">
+                    <div class="field">
+                        <label for="cSelect" class="req">Select Course</label>
+                        <select id="cSelect" data-store="rcpt">
+                            <option value="ADCA">ADCA — Advance Diploma in Computer Application</option>
+                            <option value="DCA">DCA — Diploma in Computer Application</option>
+                            <option value="Ethical Hacking">Ethical Hacking</option>
+                            <option value="Crash Course">Crash Course (Basic Computer)</option>
+                            <option value="Digital Marketing">Digital Marketing</option>
+                            <option value="__custom">Other — type course name</option>
+                        </select>
+                    </div>
+                    <div class="field" id="wrapCustomCourse" hidden>
+                        <label for="cCustom" class="req">Custom Course Name</label>
+                        <input type="text" id="cCustom" data-store="rcpt" placeholder="e.g. Tally with GST">
+                    </div>
+                    <div class="row">
+                        <div class="field">
+                            <label for="cDuration">Duration</label>
+                            <input type="text" id="cDuration" data-store="rcpt" placeholder="e.g. 12 Months">
+                        </div>
+                        <div class="field">
+                            <label for="cBatch">Batch / Timing</label>
+                            <input type="text" id="cBatch" data-store="rcpt" placeholder="e.g. 10:00 AM – 11:00 AM">
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="cStart">Course Start Date</label>
+                        <input type="date" id="cStart" data-store="rcpt">
+                    </div>
+                </div>
+            </details>
+
+            <!-- ---- FEES ---- -->
+            <details class="group" open>
+                <summary><i class="lead fa-solid fa-indian-rupee-sign"></i> Fee &amp; Payment <i
+                        class="chev fa-solid fa-chevron-down"></i></summary>
+                <div class="group-body">
+                    <div class="field">
+                        <span class="lbl req">Fees (₹)</span>
+                        <div class="chips" id="feeChips">
+                            <button class="chip" type="button" data-fee="800">₹ 800</button>
+                            <button class="chip" type="button" data-fee="1000">₹ 1000</button>
+                            <button class="chip" type="button" data-fee="1500">₹ 1500</button>
+                            <button class="chip" type="button" data-fee="custom">Custom</button>
+                        </div>
+                        <input type="number" id="feeTotal" data-store="rcpt" min="0" step="1" placeholder="Total course fee">
+                        <div class="hint">Total course fee for the selected course.</div>
+                    </div>
+                    <div class="row">
+                        <div class="field">
+                            <label for="feeDiscount">Discount (₹)</label>
+                            <input type="number" id="feeDiscount" data-store="rcpt" min="0" step="1" placeholder="0">
+                        </div>
+                        <div class="field">
+                            <label for="feePaid" class="req">Amount Received (₹)</label>
+                            <input type="number" id="feePaid" data-store="rcpt" min="0" step="1" placeholder="0">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="field">
+                            <label for="payMode">Payment Mode</label>
+                            <select id="payMode" data-store="rcpt">
+                                <option>Cash</option>
+                                <option>UPI</option>
+                                <option>Bank Transfer</option>
+                                <option>Debit / Credit Card</option>
+                                <option>Cheque</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="payRef">Transaction / Ref. No.</label>
+                            <input type="text" id="payRef" data-store="rcpt" placeholder="UPI ref, cheque no.">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="field">
+                            <label for="installment">Payment Type</label>
+                            <select id="installment" data-store="rcpt">
+                                <option>Full Payment</option>
+                                <option>Admission Fee</option>
+                                <option>1st Installment</option>
+                                <option>2nd Installment</option>
+                                <option>3rd Installment</option>
+                                <option>Monthly Fee</option>
+                                <option>Exam Fee</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="dueDate">Next Due Date</label>
+                            <input type="date" id="dueDate" data-store="rcpt">
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="remarks">Remarks (optional)</label>
+                        <input type="text" id="remarks" data-store="rcpt" placeholder="Any note printed on the receipt">
+                    </div>
+                    <div class="status" id="balBox">
+                        <i class="fa-solid fa-circle-info"></i>
+                        <span id="balText">Enter the fee to see the balance.</span>
+                    </div>
+                </div>
+            </details>
+
+            <!-- ---- SIGNATURE ---- -->
+            <details class="group" open>
+                <summary><i class="lead fa-solid fa-signature"></i> Authorised Signature <i
+                        class="chev fa-solid fa-chevron-down"></i></summary>
+                <div class="group-body">
+                    <div class="row">
+                        <div class="field">
+                            <label for="signName">Signatory Name</label>
+                            <input type="text" id="signName" data-store="inst" placeholder="e.g. S. Aminul">
+                        </div>
+                        <div class="field">
+                            <label for="signDesignation">Designation</label>
+                            <input type="text" id="signDesignation" data-store="inst" value="Director">
+                        </div>
+                    </div>
+
+                    <p class="mini-title">Draw the signature below</p>
+                    <div class="sigpad-wrap">
+                        <canvas id="sigPad"></canvas>
+                        <div class="baseline"></div>
+                        <div class="ph">Sign here with mouse, finger or stylus</div>
+                    </div>
+                    <div class="sig-actions">
+                        <button class="btn btn-sm" type="button" id="btnSigUse"><i class="fa-solid fa-check"></i> Use
+                            this signature</button>
+                        <button class="btn btn-sm" type="button" id="btnSigClearPad"><i
+                                class="fa-solid fa-eraser"></i> Clear pad</button>
+                        <label class="btn btn-sm" for="fSign"><i class="fa-solid fa-upload"></i> Upload image</label>
+                        <input type="file" id="fSign" accept="image/*" style="display:none">
+                        <button class="icon-btn del" type="button" data-clear="signData" title="Remove signature"><i
+                                class="fa-solid fa-trash"></i></button>
+                    </div>
+
+                    <div class="status bad" id="signStatus">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <span>Signature required — the receipt is not valid until it is signed.</span>
+                    </div>
+
+                    <div class="divider"></div>
+                    <p class="mini-title">Institute Seal / Stamp (optional)</p>
+                    <div class="uploads">
+                        <div class="upload">
+                            <div class="thumb" id="thSeal"><i class="fa-solid fa-stamp"></i></div>
+                            <div class="nm">Seal</div>
+                            <div class="acts">
+                                <label class="btn btn-sm" for="fSeal">Upload</label>
+                                <input type="file" id="fSeal" accept="image/*">
+                                <button class="icon-btn del" type="button" data-clear="sealData" title="Remove seal"><i
+                                        class="fa-solid fa-trash"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </details>
+
+            <!-- ---- PRINT OPTIONS ---- -->
+            <details class="group">
+                <summary><i class="lead fa-solid fa-sliders"></i> Print Options &amp; Terms <i
+                        class="chev fa-solid fa-chevron-down"></i></summary>
+                <div class="group-body">
+                    <div class="field">
+                        <label for="copyType">Copy to print</label>
+                        <select id="copyType" data-store="rcpt">
+                            <option value="student">Student Copy</option>
+                            <option value="office">Office Copy</option>
+                            <option value="both">Both (2 pages)</option>
+                        </select>
+                    </div>
+                    <label class="switch"><input type="checkbox" id="showWatermark" data-store="inst" checked> Print
+                        institute name watermark</label>
+                    <label class="switch"><input type="checkbox" id="showQr" data-store="inst" checked> Print
+                        verification QR code</label>
+                    <label class="switch"><input type="checkbox" id="showPhotoBox" data-store="inst" checked> Print
+                        student photo box</label>
+                    <label class="switch"><input type="checkbox" id="showBrandLine" data-store="inst" checked> Print
+                        "computer-generated receipt" footer</label>
+                    <div class="field" style="margin-top:12px">
+                        <label for="instTerms">Terms &amp; Conditions</label>
+                        <textarea id="instTerms" data-store="inst" rows="4"></textarea>
+                    </div>
+                </div>
+            </details>
+
+            <!-- ---- HISTORY ---- -->
+            <details class="group">
+                <summary><i class="lead fa-solid fa-book"></i> Saved Receipts <i
+                        class="chev fa-solid fa-chevron-down"></i></summary>
+                <div class="group-body">
+                    <div class="hist-list" id="histList"></div>
+                    <div class="sig-actions" style="margin-top:12px">
+                        <button class="btn btn-sm" type="button" id="btnExportCsv"><i
+                                class="fa-solid fa-file-csv"></i> Export CSV</button>
+                        <button class="btn btn-sm" type="button" id="btnClearHist"><i
+                                class="fa-solid fa-trash"></i> Clear all</button>
+                    </div>
+                    <div class="hint">Everything is stored only in this browser — nothing is uploaded anywhere.</div>
+                </div>
+            </details>
+        </section>
+
+        <!-- ================= PREVIEW ================= -->
+        <section class="preview-panel">
+            <div class="preview-head no-print">
+                <h2><i class="fa-regular fa-file-lines"></i> Live A4 Preview</h2>
+                <span class="badge live"><i class="fa-solid fa-bolt"></i> Auto-saved</span>
+                <span class="badge">210 × 297 mm</span>
+            </div>
+
+            <div class="paper-wrap">
+                <div class="paper-scale" id="paperScale">
+
+                    <!-- ===== A4 SHEET ===== -->
+                    <article class="sheet" id="sheet">
+                        <div class="wm" id="pWatermark"><span id="pWatermarkText"></span></div>
+                        <div class="void-stamp"><span>NOT VALID<br>WITHOUT AUTHORISED SIGNATURE</span></div>
+
+                        <!-- header -->
+                        <header class="sh-head">
+                            <div class="sh-logo" id="pLogoBox"><span class="fallback" id="pLogoFallback">AI</span></div>
+                            <div class="sh-id">
+                                <div id="pInstName" contenteditable="true" spellcheck="false"
+                                    title="Click to edit the institute name">ALIEN INSTITUTE OF COMPUTER</div>
+                                <div id="pInstTagline">Computer Education &amp; Skill Development Centre</div>
+                                <div class="sh-contact">
+                                    <span id="pInstAddress">Bajali, Assam, India</span>
+                                </div>
+                                <div class="sh-contact">
+                                    <span id="pInstPhone">+91 93654 89154</span><span
+                                        id="pInstEmail">alienweb332@gmail.com</span><span
+                                        id="pInstWebsite">computer.alienweb.in</span>
+                                </div>
+                            </div>
+                            <div class="sh-photo" id="pPhotoBox"><span>Affix<br>Photo</span></div>
+                        </header>
+
+                        <!-- title -->
+                        <div class="sh-title">
+                            <h1>Admission Fee Receipt</h1>
+                            <span class="copy-tag">Student Copy</span>
+                        </div>
+
+                        <div class="sh-meta">
+                            <div class="kv"><b>Receipt No.:</b> <span class="v" id="pRNo">—</span></div>
+                            <div class="kv"><b>Date:</b> <span class="v" id="pRDate">—</span></div>
+                        </div>
+
+                        <!-- student -->
+                        <section class="blk">
+                            <h3>Student Details</h3>
+                            <div class="blk-body">
+                                <div class="kv-grid">
+                                    <div class="kv-line"><span class="k">Name:</span><span class="val"
+                                            id="pName">—</span></div>
+                                    <div class="kv-line" id="rowGuardian"><span class="k">Father / Guardian:</span><span
+                                            class="val" id="pGuardian">—</span></div>
+                                    <div class="kv-line" id="rowEnroll"><span class="k">Enrollment No.:</span><span
+                                            class="val" id="pEnroll">—</span></div>
+                                    <div class="kv-line" id="rowMobile"><span class="k">Mobile:</span><span class="val"
+                                            id="pMobile">—</span></div>
+                                    <div class="kv-line" id="rowDob"><span class="k">Date of Birth:</span><span
+                                            class="val" id="pDob">—</span></div>
+                                    <div class="kv-line span2"><span class="k">Address:</span><span class="val"
+                                            id="pAddress">—</span></div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- course -->
+                        <section class="blk">
+                            <h3>Course Details</h3>
+                            <div class="blk-body">
+                                <div class="kv-grid">
+                                    <div class="kv-line"><span class="k">Course:</span><span class="val"
+                                            id="pCourse">—</span></div>
+                                    <div class="kv-line" id="rowDuration"><span class="k">Duration:</span><span
+                                            class="val" id="pDuration">—</span></div>
+                                    <div class="kv-line" id="rowBatch"><span class="k">Batch / Timing:</span><span
+                                            class="val" id="pBatch">—</span></div>
+                                    <div class="kv-line" id="rowStart"><span class="k">Starts On:</span><span
+                                            class="val" id="pStart">—</span></div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- fees -->
+                        <section class="blk">
+                            <h3>Fee Particulars</h3>
+                            <div class="blk-body">
+                                <table class="fee">
+                                    <thead>
+                                        <tr>
+                                            <th class="sn">#</th>
+                                            <th>Particulars</th>
+                                            <th class="num">Amount (₹)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="sn">1</td>
+                                            <td id="pFeeLabel">Course Fee</td>
+                                            <td class="num" id="pFeeTotal">0.00</td>
+                                        </tr>
+                                        <tr id="rowDiscount">
+                                            <td class="sn">2</td>
+                                            <td>Less: Discount / Concession</td>
+                                            <td class="num" id="pFeeDiscount">0.00</td>
+                                        </tr>
+                                        <tr class="total">
+                                            <td class="sn"></td>
+                                            <td>Net Payable</td>
+                                            <td class="num" id="pFeeNet">0.00</td>
+                                        </tr>
+                                        <tr class="paid">
+                                            <td class="sn"></td>
+                                            <td id="pPaidLabel">Amount Received (Full Payment)</td>
+                                            <td class="num" id="pFeePaid">0.00</td>
+                                        </tr>
+                                        <tr class="due" id="rowBalance">
+                                            <td class="sn"></td>
+                                            <td id="pDueLabel">Balance Due</td>
+                                            <td class="num" id="pFeeBalance">0.00</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+
+                                <div class="words">
+                                    <b>Amount in words:</b> <span id="pWords">Zero Only</span>
+                                </div>
+
+                                <div class="pay-line">
+                                    <span><span class="k">Payment Mode:</span> <b id="pMode">Cash</b></span>
+                                    <span id="rowRef"><span class="k">Ref. No.:</span> <b id="pRef">—</b></span>
+                                    <span id="rowRemarks"><span class="k">Remarks:</span> <b id="pRemarks">—</b></span>
+                                </div>
+                            </div>
+                        </section>
+
+                        <div class="terms">
+                            <b>Terms &amp; Conditions</b>
+                            <div id="pTerms"></div>
+                        </div>
+
+                        <!-- signature footer -->
+                        <footer class="sh-foot">
+                            <div class="qr-box" id="pQrBox">
+                                <img id="pQrImg" alt="Receipt verification QR code">
+                                <small>Scan to verify</small>
+                            </div>
+                            <div class="sign-slot">
+                                <div class="space"></div>
+                                <div class="rule">Student's Signature</div>
+                                <div class="sub">Received the above amount details</div>
+                            </div>
+                            <div class="sign-slot">
+                                <div class="space seal">
+                                    <img id="pSealImg" class="seal-img" alt="" hidden>
+                                    <img id="pSignImg" alt="" hidden>
+                                </div>
+                                <div class="rule">Authorised Signatory</div>
+                                <div class="sub"><span id="pSignName"></span><span id="pSignDesignation">Director</span>
+                                </div>
+                            </div>
+                        </footer>
+
+                        <div class="sh-bottom">
+                            <span id="pBrandLine">This is a computer-generated receipt and is valid only with the
+                                authorised signature &amp; seal.</span>
+                            <span id="pBrandSite">computer.alienweb.in</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= PROMO ================= -->
+    <section class="promo no-print" aria-label="Courses offered">
+        <div class="promo-head">
+            <h2>Build a Career in <span>Technology</span></h2>
+            <p>Admission open at Alien Institute of Computer — practical, job-focused training with certification.</p>
+        </div>
+
+        <div class="promo-grid">
+            <article class="course-card" style="--c:#ff5d5d">
+                <div class="ic"><i class="fa-solid fa-user-secret"></i></div>
+                <h3>Ethical Hacking</h3>
+                <p>Learn network security, penetration testing, Kali Linux and how to defend real systems from attacks.
+                </p>
+                <div class="tags"><span class="tag">2 Months</span><span class="tag">Certificate</span><span
+                        class="tag">Hands-on Lab</span></div>
+                <div class="cta">
+                    <a class="btn btn-sm" href="../courses/course.html">Details</a>
+                    <a class="btn btn-sm btn-primary"
+                        href="https://wa.me/919365489154?text=I%20want%20to%20know%20about%20the%20Ethical%20Hacking%20course"
+                        target="_blank" rel="noopener">Enquire</a>
+                </div>
+            </article>
+
+            <article class="course-card" style="--c:#4c9aff">
+                <div class="ic"><i class="fa-solid fa-bullhorn"></i></div>
+                <h3>Digital Marketing</h3>
+                <p>SEO, Google Ads, social media, content and analytics — everything needed to market a business online.
+                </p>
+                <div class="tags"><span class="tag">3 Months</span><span class="tag">Live Projects</span><span
+                        class="tag">Freelance Ready</span></div>
+                <div class="cta">
+                    <a class="btn btn-sm" href="../courses/course.html">Details</a>
+                    <a class="btn btn-sm btn-primary"
+                        href="https://wa.me/919365489154?text=I%20want%20to%20know%20about%20the%20Digital%20Marketing%20course"
+                        target="_blank" rel="noopener">Enquire</a>
+                </div>
+            </article>
+
+            <article class="course-card" style="--c:#a78bfa">
+                <div class="ic"><i class="fa-solid fa-robot"></i></div>
+                <h3>Artificial Intelligence</h3>
+                <p>Understand AI tools, prompt engineering, machine-learning basics and how to use AI in daily work.</p>
+                <div class="tags"><span class="tag">3 Months</span><span class="tag">AI Tools</span><span
+                        class="tag">Beginner Friendly</span></div>
+                <div class="cta">
+                    <a class="btn btn-sm" href="../promptEngineering/">Details</a>
+                    <a class="btn btn-sm btn-primary"
+                        href="https://wa.me/919365489154?text=I%20want%20to%20know%20about%20the%20Artificial%20Intelligence%20course"
+                        target="_blank" rel="noopener">Enquire</a>
+                </div>
+            </article>
+
+            <article class="course-card" style="--c:#e95420">
+                <div class="ic"><i class="fa-solid fa-graduation-cap"></i></div>
+                <h3>ADCA</h3>
+                <p>Advance Diploma in Computer Application — the complete foundation course covering office, internet,
+                    accounting and more.</p>
+                <div class="tags"><span class="tag">12 Months</span><span class="tag">Diploma</span><span
+                        class="tag">Most Popular</span></div>
+                <div class="cta">
+                    <a class="btn btn-sm" href="../adca/index.html">Details</a>
+                    <a class="btn btn-sm btn-primary"
+                        href="https://wa.me/919365489154?text=I%20want%20to%20know%20about%20the%20ADCA%20course"
+                        target="_blank" rel="noopener">Enquire</a>
+                </div>
+            </article>
+
+            <article class="course-card" style="--c:#3ecf8e">
+                <div class="ic"><i class="fa-solid fa-code"></i></div>
+                <h3>Web Development</h3>
+                <p>HTML, CSS, JavaScript and responsive design — build and publish real websites from day one.</p>
+                <div class="tags"><span class="tag">12 Months</span><span class="tag">Portfolio</span><span
+                        class="tag">Job Oriented</span></div>
+                <div class="cta">
+                    <a class="btn btn-sm" href="../courses/course.html">Details</a>
+                    <a class="btn btn-sm btn-primary"
+                        href="https://wa.me/919365489154?text=I%20want%20to%20know%20about%20the%20Web%20Development%20course"
+                        target="_blank" rel="noopener">Enquire</a>
+                </div>
+            </article>
+
+            <article class="course-card" style="--c:#ffb020">
+                <div class="ic"><i class="fa-brands fa-python"></i></div>
+                <h3>Python Programming</h3>
+                <p>From first program to automation and data handling — the language behind AI and modern software.</p>
+                <div class="tags"><span class="tag">6 Months</span><span class="tag">Certificate</span><span
+                        class="tag">Projects</span></div>
+                <div class="cta">
+                    <a class="btn btn-sm" href="../py/">Details</a>
+                    <a class="btn btn-sm btn-primary"
+                        href="https://wa.me/919365489154?text=I%20want%20to%20know%20about%20the%20Python%20course"
+                        target="_blank" rel="noopener">Enquire</a>
+                </div>
+            </article>
+
+            <article class="course-card" style="--c:#22d3ee">
+                <div class="ic"><i class="fa-solid fa-calculator"></i></div>
+                <h3>Tally with GST</h3>
+                <p>Computerised accounting, GST billing, inventory and payroll — the skill every local business needs.
+                </p>
+                <div class="tags"><span class="tag">4 Months</span><span class="tag">Accounting</span><span
+                        class="tag">In Demand</span></div>
+                <div class="cta">
+                    <a class="btn btn-sm" href="../tally/">Details</a>
+                    <a class="btn btn-sm btn-primary"
+                        href="https://wa.me/919365489154?text=I%20want%20to%20know%20about%20the%20Tally%20course"
+                        target="_blank" rel="noopener">Enquire</a>
+                </div>
+            </article>
+
+            <article class="course-card" style="--c:#f472b6">
+                <div class="ic"><i class="fa-solid fa-keyboard"></i></div>
+                <h3>DCA &amp; Typing</h3>
+                <p>Diploma in Computer Application with English typing practice — perfect for government job aspirants.
+                </p>
+                <div class="tags"><span class="tag">6 Months</span><span class="tag">Diploma</span><span class="tag">Govt.
+                        Exam Ready</span></div>
+                <div class="cta">
+                    <a class="btn btn-sm" href="../courses/course.html">Details</a>
+                    <a class="btn btn-sm btn-primary"
+                        href="https://wa.me/919365489154?text=I%20want%20to%20know%20about%20the%20DCA%20course"
+                        target="_blank" rel="noopener">Enquire</a>
+                </div>
+            </article>
+        </div>
+
+        <div class="promo-cta">
+            <h3>Admission Open — Limited Seats</h3>
+            <p>Visit the institute or message us on WhatsApp to book a free demo class today.</p>
+            <div class="btns">
+                <a class="btn btn-primary" href="https://wa.me/919365489154?text=I%20want%20to%20take%20admission"
+                    target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp</a>
+                <a class="btn" href="../contact.html"><i class="fa-solid fa-envelope"></i> Contact Us</a>
+                <a class="btn" href="../courses/course.html"><i class="fa-solid fa-list"></i> All Courses</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-foot no-print">
+        <p>Built for <a href="../index.html">computer.alienweb.in</a> — a free tool for computer institutes.
+            All data stays in your browser.</p>
+    </footer>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script>
+        (function () {
+            'use strict';
+
+            /* ------------------------------------------------------------------
+               Helpers
+            ------------------------------------------------------------------ */
+            const $ = function (sel, root) { return (root || document).querySelector(sel); };
+            const $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+            const K = {
+                inst: 'aic.receipt.v1.institute',
+                rcpt: 'aic.receipt.v1.draft',
+                img: 'aic.receipt.v1.images',
+                seq: 'aic.receipt.v1.sequence',
+                hist: 'aic.receipt.v1.history'
+            };
+            const DEFAULT_TERMS =
+                '1. Fees once paid are non-refundable and non-transferable under any circumstances.\n' +
+                '2. This receipt must be produced whenever the institute asks for proof of payment.\n' +
+                '3. Admission is confirmed only after the receipt carries the authorised signature and institute seal.\n' +
+                '4. The student must maintain at least 75% attendance to appear in the final examination.';
+
+            function lsGet(key, fallback) {
+                try {
+                    const raw = localStorage.getItem(key);
+                    return raw ? JSON.parse(raw) : fallback;
+                } catch (e) { return fallback; }
+            }
+            function lsSet(key, value) {
+                try { localStorage.setItem(key, JSON.stringify(value)); return true; }
+                catch (e) { toast('Storage full — could not save. Try removing the logo or old receipts.'); return false; }
+            }
+
+            let toastTimer = null;
+            function toast(msg) {
+                const t = $('#toast');
+                t.textContent = msg;
+                t.classList.add('show');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2600);
+            }
+
+            function esc(s) {
+                return String(s == null ? '' : s)
+                    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            }
+
+            function money(n) {
+                const v = Number(n) || 0;
+                return v.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            }
+
+            function todayISO() {
+                const d = new Date();
+                return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+            }
+
+            function fmtDate(iso) {
+                if (!iso) return '';
+                const p = String(iso).split('-');
+                if (p.length !== 3) return iso;
+                return p[2] + '/' + p[1] + '/' + p[0];
+            }
+
+            /* Indian financial year label, e.g. 2026-27 (April to March) */
+            function fyLabel(d) {
+                const y = d.getFullYear();
+                const start = d.getMonth() >= 3 ? y : y - 1;
+                return start + '-' + String(start + 1).slice(2);
+            }
+
+            /* Amount in words — Indian numbering system */
+            const ONES = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten',
+                'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen'];
+            const TENS = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
+
+            function two(n) {
+                if (n < 20) return ONES[n];
+                return TENS[Math.floor(n / 10)] + (n % 10 ? ' ' + ONES[n % 10] : '');
+            }
+            function three(n) {
+                const h = Math.floor(n / 100), r = n % 100;
+                return (h ? ONES[h] + ' Hundred' + (r ? ' ' : '') : '') + (r ? two(r) : '');
+            }
+            function numToWords(num) {
+                num = Math.floor(Math.abs(Number(num) || 0));
+                if (num === 0) return 'Zero';
+                let out = '';
+                const crore = Math.floor(num / 10000000); num %= 10000000;
+                const lakh = Math.floor(num / 100000); num %= 100000;
+                const thousand = Math.floor(num / 1000); num %= 1000;
+                if (crore) out += three(crore) + ' Crore ';
+                if (lakh) out += three(lakh) + ' Lakh ';
+                if (thousand) out += three(thousand) + ' Thousand ';
+                if (num) out += three(num);
+                return out.trim();
+            }
+            function rupeesInWords(amount) {
+                const v = Math.round((Number(amount) || 0) * 100) / 100;
+                const rs = Math.floor(v);
+                const ps = Math.round((v - rs) * 100);
+                let s = 'Rupees ' + numToWords(rs);
+                if (ps > 0) s += ' and ' + numToWords(ps) + ' Paise';
+                return s + ' Only';
+            }
+
+            /* ------------------------------------------------------------------
+               State
+            ------------------------------------------------------------------ */
+            const COURSES = {
+                'ADCA': { full: 'ADCA — Advance Diploma in Computer Application', dur: '12 Months' },
+                'DCA': { full: 'DCA — Diploma in Computer Application', dur: '6 Months' },
+                'Ethical Hacking': { full: 'Ethical Hacking', dur: '2 Months' },
+                'Crash Course': { full: 'Crash Course (Basic Computer)', dur: '1 Month' },
+                'Digital Marketing': { full: 'Digital Marketing', dur: '3 Months' }
+            };
+
+            let images = lsGet(K.img, { logoData: '', signData: '', sealData: '', photoData: '' });
+            let history = lsGet(K.hist, []);
+
+            function fields(store) { return $$('[data-store="' + store + '"]'); }
+
+            function collect(store) {
+                const o = {};
+                fields(store).forEach(function (el) {
+                    o[el.id] = (el.type === 'checkbox') ? el.checked : el.value;
+                });
+                return o;
+            }
+
+            function apply(store, data) {
+                if (!data) return;
+                fields(store).forEach(function (el) {
+                    if (!(el.id in data)) return;
+                    if (el.type === 'checkbox') el.checked = !!data[el.id];
+                    else el.value = data[el.id];
+                });
+            }
+
+            /* ------------------------------------------------------------------
+               Receipt numbering
+            ------------------------------------------------------------------ */
+            function nextReceiptNo() {
+                const prefix = ($('#instPrefix').value || 'AIC').trim().toUpperCase();
+                const fy = fyLabel(new Date());
+                const seq = lsGet(K.seq, {});
+                const key = prefix + '/' + fy;
+                const n = (Number(seq[key]) || 0) + 1;
+                return prefix + '/' + fy + '/' + String(n).padStart(4, '0');
+            }
+            function commitReceiptNo(no) {
+                const m = String(no || '').match(/^(.*)\/(\d+)$/);
+                if (!m) return;
+                const seq = lsGet(K.seq, {});
+                const key = m[1];
+                const n = Number(m[2]) || 0;
+                if (n > (Number(seq[key]) || 0)) { seq[key] = n; lsSet(K.seq, seq); }
+            }
+
+            /* ------------------------------------------------------------------
+               Rendering the paper
+            ------------------------------------------------------------------ */
+            function setText(id, value, rowId) {
+                const el = document.getElementById(id);
+                if (el) el.textContent = value || '—';
+                if (rowId) {
+                    const row = document.getElementById(rowId);
+                    if (row) row.hidden = !value;
+                }
+            }
+
+            function courseName() {
+                const sel = $('#cSelect').value;
+                if (sel === '__custom') return ($('#cCustom').value || '').trim();
+                return COURSES[sel] ? COURSES[sel].full : sel;
+            }
+
+            function amounts() {
+                const total = Number($('#feeTotal').value) || 0;
+                const disc = Number($('#feeDiscount').value) || 0;
+                const net = Math.max(0, total - disc);
+                const paid = Number($('#feePaid').value) || 0;
+                const bal = Math.max(0, net - paid);
+                return { total: total, disc: disc, net: net, paid: paid, bal: bal };
+            }
+
+            function render() {
+                /* ---- institute header ---- */
+                const name = ($('#instName').value || 'Alien Institute of Computer').trim();
+                const nameEl = $('#pInstName');
+                if (nameEl.textContent.trim() !== name) nameEl.textContent = name;
+
+                setText('pInstTagline', $('#instTagline').value);
+                $('#pInstTagline').hidden = !$('#instTagline').value.trim();
+                setText('pInstAddress', $('#instAddress').value);
+                setText('pInstPhone', $('#instPhone').value ? '☎ ' + $('#instPhone').value : '');
+                setText('pInstEmail', $('#instEmail').value);
+                setText('pInstWebsite', $('#instWebsite').value);
+                $('#pInstPhone').hidden = !$('#instPhone').value.trim();
+                $('#pInstEmail').hidden = !$('#instEmail').value.trim();
+                $('#pInstWebsite').hidden = !$('#instWebsite').value.trim();
+
+                /* logo */
+                const logoBox = $('#pLogoBox');
+                if (images.logoData) {
+                    logoBox.innerHTML = '<img src="' + images.logoData + '" alt="Institute logo">';
+                } else {
+                    const initials = name.split(/\s+/).filter(Boolean).slice(0, 2)
+                        .map(function (w) { return w[0]; }).join('').toUpperCase() || 'AI';
+                    logoBox.innerHTML = '<span class="fallback">' + esc(initials) + '</span>';
+                }
+
+                /* student photo */
+                const photoBox = $('#pPhotoBox');
+                photoBox.hidden = !$('#showPhotoBox').checked;
+                if (images.photoData) photoBox.innerHTML = '<img src="' + images.photoData + '" alt="Student photo">';
+                else photoBox.innerHTML = '<span>Affix<br>Photo</span>';
+
+                /* watermark */
+                $('#pWatermark').hidden = !$('#showWatermark').checked;
+                $('#pWatermarkText').textContent = name.toUpperCase();
+
+                /* ---- receipt meta ---- */
+                setText('pRNo', $('#rNo').value);
+                setText('pRDate', fmtDate($('#rDate').value));
+
+                /* ---- student ---- */
+                setText('pName', $('#sName').value);
+                setText('pGuardian', $('#sGuardian').value, 'rowGuardian');
+                setText('pEnroll', $('#sEnroll').value, 'rowEnroll');
+                setText('pMobile', $('#sMobile').value, 'rowMobile');
+                setText('pDob', fmtDate($('#sDob').value), 'rowDob');
+                setText('pAddress', ($('#sAddress').value || '').replace(/\s*\n\s*/g, ', '));
+
+                /* ---- course ---- */
+                const cn = courseName();
+                setText('pCourse', cn);
+                setText('pDuration', $('#cDuration').value, 'rowDuration');
+                setText('pBatch', $('#cBatch').value, 'rowBatch');
+                setText('pStart', fmtDate($('#cStart').value), 'rowStart');
+
+                /* ---- fees ---- */
+                const a = amounts();
+                const shortCourse = $('#cSelect').value === '__custom' ? cn : $('#cSelect').value;
+                $('#pFeeLabel').textContent = 'Course Fee' + (shortCourse ? ' — ' + shortCourse : '');
+                $('#pFeeTotal').textContent = money(a.total);
+                $('#pFeeDiscount').textContent = '- ' + money(a.disc);
+                $('#rowDiscount').hidden = a.disc <= 0;
+                $('#pFeeNet').textContent = money(a.net);
+                $('#pPaidLabel').textContent = 'Amount Received (' + ($('#installment').value || 'Full Payment') + ')';
+                $('#pFeePaid').textContent = money(a.paid);
+                $('#pFeeBalance').textContent = money(a.bal);
+                $('#rowBalance').hidden = a.bal <= 0;
+                $('#pDueLabel').textContent = 'Balance Due' +
+                    ($('#dueDate').value ? ' (payable by ' + fmtDate($('#dueDate').value) + ')' : '');
+                $('#pWords').textContent = rupeesInWords(a.paid);
+
+                setText('pMode', $('#payMode').value);
+                setText('pRef', $('#payRef').value, 'rowRef');
+                setText('pRemarks', $('#remarks').value, 'rowRemarks');
+
+                /* balance helper in the form */
+                const balBox = $('#balBox');
+                balBox.className = 'status ' + (a.bal > 0 ? 'bad' : 'good');
+                $('#balText').textContent = a.bal > 0
+                    ? 'Balance due: ₹ ' + money(a.bal) + (a.paid ? ' after receiving ₹ ' + money(a.paid) : '')
+                    : (a.paid > 0 ? 'Fully paid — no balance due.' : 'Enter the amount received.');
+
+                /* ---- terms ---- */
+                const terms = ($('#instTerms').value || '').trim();
+                $('#pTerms').innerHTML = terms
+                    ? esc(terms).replace(/\n/g, '<br>')
+                    : '';
+                $('#pTerms').parentElement.hidden = !terms;
+
+                /* ---- signature block ---- */
+                const signImg = $('#pSignImg');
+                if (images.signData) { signImg.src = images.signData; signImg.hidden = false; }
+                else { signImg.removeAttribute('src'); signImg.hidden = true; }
+
+                const sealImg = $('#pSealImg');
+                if (images.sealData) { sealImg.src = images.sealData; sealImg.hidden = false; }
+                else { sealImg.removeAttribute('src'); sealImg.hidden = true; }
+
+                const sName = ($('#signName').value || '').trim();
+                const sDes = ($('#signDesignation').value || '').trim();
+                $('#pSignName').textContent = sName ? sName + (sDes ? ', ' : '') : '';
+                $('#pSignDesignation').textContent = sDes;
+
+                /* ---- footer branding ---- */
+                const showBrand = $('#showBrandLine').checked;
+                $('#pBrandLine').hidden = !showBrand;
+                $('#pBrandSite').textContent = $('#instWebsite').value || '';
+
+                /* ---- copy tag ---- */
+                const copy = $('#copyType').value;
+                $('#sheet .copy-tag').textContent = (copy === 'office') ? 'Office Copy' : 'Student Copy';
+
+                validate();
+                renderQr();
+                fitPaper();
+            }
+
+            /* ------------------------------------------------------------------
+               Validation — signature is mandatory
+            ------------------------------------------------------------------ */
+            function validate() {
+                const missing = [];
+                const checks = [
+                    ['#sName', 'Student name'],
+                    ['#sAddress', 'Address'],
+                    ['#rDate', 'Date']
+                ];
+                checks.forEach(function (c) {
+                    const el = $(c[0]);
+                    const bad = !String(el.value).trim();
+                    el.classList.toggle('invalid', bad);
+                    if (bad) missing.push(c[1]);
+                });
+
+                if ($('#cSelect').value === '__custom' && !$('#cCustom').value.trim()) {
+                    $('#cCustom').classList.add('invalid');
+                    missing.push('Course name');
+                } else {
+                    $('#cCustom').classList.remove('invalid');
+                }
+
+                const a = amounts();
+                const feeBad = a.paid <= 0;
+                $('#feePaid').classList.toggle('invalid', feeBad);
+                if (feeBad) missing.push('Amount received');
+
+                const signed = !!images.signData;
+                document.body.classList.toggle('unsigned', !signed);
+                const st = $('#signStatus');
+                if (signed) {
+                    st.className = 'status good';
+                    st.innerHTML = '<i class="fa-solid fa-circle-check"></i><span>Signature attached — this receipt is valid.</span>';
+                } else {
+                    st.className = 'status bad';
+                    st.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i><span>Signature required — the receipt is not valid until it is signed.</span>';
+                    missing.push('Authorised signature');
+                }
+
+                const ok = missing.length === 0;
+                const btn = $('#btnPrint');
+                btn.disabled = !ok;
+                btn.title = ok ? 'Print or save as PDF' : 'Still required: ' + missing.join(', ');
+                return { ok: ok, missing: missing };
+            }
+
+            /* ------------------------------------------------------------------
+               QR code (graceful if the CDN is blocked / offline)
+            ------------------------------------------------------------------ */
+            let qrHolder = null;
+
+            /* qrcodejs miscounts multi-byte characters, so the payload is kept
+               plain ASCII and short. */
+            function asciify(s, max) {
+                const out = String(s == null ? '' : s)
+                    .replace(/[‐-―]/g, '-')
+                    .replace(/[‘’]/g, "'")
+                    .replace(/[“”]/g, '"')
+                    .replace(/₹/g, 'Rs.')
+                    .replace(/[^\x20-\x7E]/g, '')
+                    .replace(/\s+/g, ' ')
+                    .trim();
+                return max && out.length > max ? out.slice(0, max) : out;
+            }
+
+            function buildQrPayload() {
+                const a = amounts();
+                return [
+                    asciify($('#rNo').value || '-', 26),
+                    fmtDate($('#rDate').value),
+                    asciify($('#sName').value || '-', 26),
+                    asciify(courseName() || '-', 26),
+                    'Paid Rs.' + money(a.paid),
+                    'Bal Rs.' + money(a.bal),
+                    asciify($('#instWebsite').value, 26)
+                ].filter(Boolean).join(' | ');
+            }
+
+            function drawQr(text) {
+                if (!qrHolder) {
+                    qrHolder = document.createElement('div');
+                    qrHolder.style.display = 'none';
+                    document.body.appendChild(qrHolder);
+                }
+                qrHolder.innerHTML = '';
+                new window.QRCode(qrHolder, {
+                    text: text, width: 220, height: 220,
+                    correctLevel: window.QRCode.CorrectLevel.M
+                });
+                const cv = qrHolder.querySelector('canvas');
+                const im = qrHolder.querySelector('img');
+                return cv ? cv.toDataURL('image/png') : (im ? im.getAttribute('src') : '');
+            }
+
+            function renderQr() {
+                const box = $('#pQrBox');
+                if (!$('#showQr').checked || typeof window.QRCode === 'undefined') {
+                    box.hidden = true;
+                    return;
+                }
+                /* full payload first, then a minimal one if the encoder refuses it */
+                const attempts = [
+                    buildQrPayload(),
+                    asciify(($('#rNo').value || 'Receipt') + ' | Rs.' + money(amounts().paid), 60)
+                ];
+                for (let i = 0; i < attempts.length; i++) {
+                    try {
+                        const src = drawQr(attempts[i]);
+                        if (src) { $('#pQrImg').src = src; box.hidden = false; return; }
+                    } catch (e) { /* try the shorter payload */ }
+                }
+                box.hidden = true;
+            }
+
+            /* ------------------------------------------------------------------
+               Fit the A4 sheet inside the preview column
+            ------------------------------------------------------------------ */
+            const A4_W = 793.7, A4_H = 1122.5; /* 210 x 297 mm at 96dpi */
+            function fitPaper() {
+                const wrap = $('.paper-wrap');
+                const scaleEl = $('#paperScale');
+                const sheet = $('#sheet');
+                if (!wrap || !scaleEl || !sheet) return;
+                const avail = wrap.clientWidth;
+                const scale = Math.min(1, avail / A4_W);
+                scaleEl.style.transform = 'scale(' + scale + ')';
+                const h = sheet.offsetHeight || A4_H;
+                scaleEl.style.height = (h * scale) + 'px';
+                scaleEl.style.width = A4_W + 'px';
+            }
+
+            /* ------------------------------------------------------------------
+               Persistence
+            ------------------------------------------------------------------ */
+            let saveTimer = null;
+            function persist() {
+                clearTimeout(saveTimer);
+                saveTimer = setTimeout(function () {
+                    lsSet(K.inst, collect('inst'));
+                    lsSet(K.rcpt, collect('rcpt'));
+                    lsSet(K.img, images);
+                }, 250);
+            }
+
+            function onAnyChange() { render(); persist(); }
+
+            /* ------------------------------------------------------------------
+               Images
+            ------------------------------------------------------------------ */
+            function readImage(file, maxSide, cb) {
+                if (!file) return;
+                if (!/^image\//.test(file.type)) { toast('Please choose an image file.'); return; }
+                const reader = new FileReader();
+                reader.onload = function () {
+                    const img = new Image();
+                    img.onload = function () {
+                        const ratio = Math.min(1, maxSide / Math.max(img.width, img.height));
+                        const w = Math.round(img.width * ratio), h = Math.round(img.height * ratio);
+                        const cv = document.createElement('canvas');
+                        cv.width = w; cv.height = h;
+                        cv.getContext('2d').drawImage(img, 0, 0, w, h);
+                        cb(cv.toDataURL('image/png'));
+                    };
+                    img.onerror = function () { toast('Could not read that image.'); };
+                    img.src = reader.result;
+                };
+                reader.readAsDataURL(file);
+            }
+
+            function refreshThumbs() {
+                const map = [['#thLogo', 'logoData', 'fa-regular fa-image'],
+                ['#thPhoto', 'photoData', 'fa-regular fa-user'],
+                ['#thSeal', 'sealData', 'fa-solid fa-stamp']];
+                map.forEach(function (m) {
+                    const box = $(m[0]);
+                    if (!box) return;
+                    box.innerHTML = images[m[1]]
+                        ? '<img src="' + images[m[1]] + '" alt="">'
+                        : '<i class="' + m[2] + '"></i>';
+                });
+            }
+
+            /* ------------------------------------------------------------------
+               Signature pad
+            ------------------------------------------------------------------ */
+            const pad = $('#sigPad');
+            const pctx = pad.getContext('2d');
+            let drawing = false, hasInk = false, lastX = 0, lastY = 0;
+
+            function sizePad() {
+                const dpr = window.devicePixelRatio || 1;
+                const rect = pad.getBoundingClientRect();
+                if (!rect.width) return;
+                pad.width = Math.round(rect.width * dpr);
+                pad.height = Math.round(rect.height * dpr);
+                pctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                pctx.lineWidth = 2.2;
+                pctx.lineCap = 'round';
+                pctx.lineJoin = 'round';
+                pctx.strokeStyle = '#101038';
+                hasInk = false;
+            }
+
+            function padPos(e) {
+                const r = pad.getBoundingClientRect();
+                return { x: e.clientX - r.left, y: e.clientY - r.top };
+            }
+
+            pad.addEventListener('pointerdown', function (e) {
+                e.preventDefault();
+                pad.setPointerCapture(e.pointerId);
+                drawing = true;
+                const p = padPos(e);
+                lastX = p.x; lastY = p.y;
+                pctx.beginPath();
+                pctx.arc(lastX, lastY, 1.1, 0, Math.PI * 2);
+                pctx.fillStyle = '#101038';
+                pctx.fill();
+                hasInk = true;
+            });
+            pad.addEventListener('pointermove', function (e) {
+                if (!drawing) return;
+                const p = padPos(e);
+                pctx.beginPath();
+                pctx.moveTo(lastX, lastY);
+                pctx.lineTo(p.x, p.y);
+                pctx.stroke();
+                lastX = p.x; lastY = p.y;
+            });
+            ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (ev) {
+                pad.addEventListener(ev, function () { drawing = false; });
+            });
+
+            function trimCanvas(cv) {
+                const w = cv.width, h = cv.height;
+                if (!w || !h) return null;
+                const d = cv.getContext('2d').getImageData(0, 0, w, h).data;
+                let top = h, left = w, right = -1, bottom = -1;
+                for (let y = 0; y < h; y++) {
+                    for (let x = 0; x < w; x++) {
+                        if (d[(y * w + x) * 4 + 3] > 12) {
+                            if (y < top) top = y;
+                            if (y > bottom) bottom = y;
+                            if (x < left) left = x;
+                            if (x > right) right = x;
+                        }
+                    }
+                }
+                if (right < 0) return null;
+                const pad2 = 8;
+                left = Math.max(0, left - pad2); top = Math.max(0, top - pad2);
+                right = Math.min(w - 1, right + pad2); bottom = Math.min(h - 1, bottom + pad2);
+                const out = document.createElement('canvas');
+                out.width = right - left + 1;
+                out.height = bottom - top + 1;
+                out.getContext('2d').drawImage(cv, left, top, out.width, out.height, 0, 0, out.width, out.height);
+                return out.toDataURL('image/png');
+            }
+
+            $('#btnSigUse').addEventListener('click', function () {
+                if (!hasInk) { toast('Draw the signature on the pad first.'); return; }
+                const data = trimCanvas(pad);
+                if (!data) { toast('Nothing to save — the pad looks empty.'); return; }
+                images.signData = data;
+                refreshThumbs();
+                onAnyChange();
+                toast('Signature saved. The receipt is now valid.');
+            });
+
+            $('#btnSigClearPad').addEventListener('click', function () {
+                pctx.clearRect(0, 0, pad.width, pad.height);
+                hasInk = false;
+            });
+
+            /* ------------------------------------------------------------------
+               History (record book)
+            ------------------------------------------------------------------ */
+            function renderHistory() {
+                const list = $('#histList');
+                if (!history.length) {
+                    list.innerHTML = '<div class="empty">No receipts saved yet.<br>Press <b>Save</b> after printing one.</div>';
+                    return;
+                }
+                list.innerHTML = history.map(function (r, i) {
+                    return '<div class="hist-item">' +
+                        '<div class="meta"><b>' + esc(r.sName || 'Unnamed') + '</b>' +
+                        '<span>' + esc(r.rNo || '') + ' · ' + esc(fmtDate(r.rDate)) + ' · ' + esc(r.course || '') + '</span></div>' +
+                        '<span class="amt">₹' + money(r.paid) + '</span>' +
+                        '<button class="icon-btn" type="button" data-load="' + i + '" title="Load this receipt"><i class="fa-solid fa-rotate-left"></i></button>' +
+                        '<button class="icon-btn del" type="button" data-del="' + i + '" title="Delete"><i class="fa-solid fa-trash"></i></button>' +
+                        '</div>';
+                }).join('');
+            }
+
+            function saveToHistory(silent) {
+                const v = validate();
+                if (!v.ok) { toast('Cannot save — still required: ' + v.missing.join(', ')); return false; }
+                const a = amounts();
+                const rec = collect('rcpt');
+                rec.course = courseName();
+                rec.paid = a.paid;
+                rec.total = a.total;
+                rec.discount = a.disc;
+                rec.balance = a.bal;
+                rec.savedAt = new Date().toISOString();
+
+                const idx = history.findIndex(function (r) { return r.rNo && r.rNo === rec.rNo; });
+                if (idx >= 0) history[idx] = rec; else history.unshift(rec);
+                if (history.length > 100) history.length = 100;
+                lsSet(K.hist, history);
+                commitReceiptNo(rec.rNo);
+                renderHistory();
+                if (!silent) toast('Receipt saved to the record book.');
+                return true;
+            }
+
+            $('#histList').addEventListener('click', function (e) {
+                const loadBtn = e.target.closest('[data-load]');
+                const delBtn = e.target.closest('[data-del]');
+                if (loadBtn) {
+                    const rec = history[Number(loadBtn.dataset.load)];
+                    if (!rec) return;
+                    apply('rcpt', rec);
+                    syncCourseUi();
+                    syncFeeChips();
+                    onAnyChange();
+                    toast('Receipt loaded.');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+                if (delBtn) {
+                    const i = Number(delBtn.dataset.del);
+                    if (!window.confirm('Delete this saved receipt?')) return;
+                    history.splice(i, 1);
+                    lsSet(K.hist, history);
+                    renderHistory();
+                }
+            });
+
+            $('#btnClearHist').addEventListener('click', function () {
+                if (!history.length) { toast('Nothing to clear.'); return; }
+                if (!window.confirm('Delete all ' + history.length + ' saved receipts? This cannot be undone.')) return;
+                history = [];
+                lsSet(K.hist, history);
+                renderHistory();
+                toast('Record book cleared.');
+            });
+
+            $('#btnExportCsv').addEventListener('click', function () {
+                if (!history.length) { toast('No saved receipts to export.'); return; }
+                const cols = ['rNo', 'rDate', 'sName', 'sGuardian', 'sMobile', 'sAddress', 'sEnroll',
+                    'course', 'cDuration', 'total', 'discount', 'paid', 'balance', 'payMode', 'payRef', 'installment', 'dueDate', 'remarks'];
+                const head = ['Receipt No', 'Date', 'Student Name', 'Guardian', 'Mobile', 'Address', 'Enrollment No',
+                    'Course', 'Duration', 'Total Fee', 'Discount', 'Paid', 'Balance', 'Mode', 'Ref No', 'Payment Type', 'Due Date', 'Remarks'];
+                const cell = function (v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""').replace(/\r?\n/g, ' ') + '"'; };
+                const csv = [head.map(cell).join(',')]
+                    .concat(history.map(function (r) { return cols.map(function (c) { return cell(r[c]); }).join(','); }))
+                    .join('\r\n');
+                const blob = new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8;' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'admission-receipts-' + todayISO() + '.csv';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+            });
+
+            /* ------------------------------------------------------------------
+               Printing
+            ------------------------------------------------------------------ */
+            function cleanupClones() {
+                $$('.sheet.clone').forEach(function (n) { n.remove(); });
+            }
+
+            /* Builds the second page when "Both" is selected. Safe to call twice —
+               it always clears stale clones first, so the button path and the
+               browser's own Ctrl+P (via beforeprint) behave identically. */
+            function prepareCopies() {
+                cleanupClones();
+                const sheet = $('#sheet');
+                const copy = $('#copyType').value;
+                sheet.querySelector('.copy-tag').textContent = (copy === 'office') ? 'Office Copy' : 'Student Copy';
+                if (copy !== 'both') return;
+
+                const clone = sheet.cloneNode(true);
+                clone.classList.add('clone');
+                clone.removeAttribute('id');
+                /* strip duplicated ids / editability from the copy */
+                $$('[id]', clone).forEach(function (n) { n.removeAttribute('id'); });
+                $$('[contenteditable]', clone).forEach(function (n) { n.removeAttribute('contenteditable'); });
+                const tag = clone.querySelector('.copy-tag');
+                if (tag) tag.textContent = 'Office Copy';
+                sheet.parentNode.appendChild(clone);
+            }
+
+            function doPrint() {
+                const v = validate();
+                if (!v.ok) {
+                    toast('Cannot print — still required: ' + v.missing.join(', '));
+                    const first = $('.invalid') || $('#signStatus');
+                    if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    return;
+                }
+                saveToHistory(true);
+                prepareCopies();
+                window.print();
+            }
+
+            window.addEventListener('afterprint', function () {
+                cleanupClones();
+                render();
+            });
+
+            $('#btnPrint').addEventListener('click', doPrint);
+            $('#btnSave').addEventListener('click', function () { saveToHistory(false); });
+
+            $('#btnNew').addEventListener('click', function () {
+                if (!window.confirm('Start a new receipt? Student, course and payment fields will be cleared (institute settings and signature are kept).')) return;
+                saveToHistory(true);
+                ['sName', 'sGuardian', 'sMobile', 'sAddress', 'sEnroll', 'sDob', 'cCustom', 'cBatch',
+                    'cStart', 'feeDiscount', 'feePaid', 'payRef', 'dueDate', 'remarks'].forEach(function (id) {
+                        const el = document.getElementById(id);
+                        if (el) el.value = '';
+                    });
+                images.photoData = '';
+                refreshThumbs();
+                $('#rDate').value = todayISO();
+                $('#rNo').value = nextReceiptNo();
+                onAnyChange();
+                toast('New receipt ready — ' + $('#rNo').value);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            /* ------------------------------------------------------------------
+               Course & fee UI
+            ------------------------------------------------------------------ */
+            function syncCourseUi(autoDuration) {
+                const sel = $('#cSelect').value;
+                const custom = sel === '__custom';
+                $('#wrapCustomCourse').hidden = !custom;
+                if (!custom && autoDuration && COURSES[sel]) {
+                    $('#cDuration').value = COURSES[sel].dur;
+                }
+            }
+
+            function syncFeeChips() {
+                const val = String($('#feeTotal').value || '');
+                let matched = false;
+                $$('#feeChips .chip').forEach(function (c) {
+                    const isMatch = c.dataset.fee === val;
+                    c.classList.toggle('active', isMatch);
+                    if (isMatch) matched = true;
+                });
+                const customChip = $('#feeChips .chip[data-fee="custom"]');
+                if (customChip) customChip.classList.toggle('active', !matched && val !== '');
+            }
+
+            $('#cSelect').addEventListener('change', function () {
+                syncCourseUi(true);
+                onAnyChange();
+            });
+
+            $('#feeChips').addEventListener('click', function (e) {
+                const chip = e.target.closest('.chip');
+                if (!chip) return;
+                if (chip.dataset.fee === 'custom') {
+                    $('#feeTotal').value = '';
+                    $('#feeTotal').focus();
+                } else {
+                    $('#feeTotal').value = chip.dataset.fee;
+                    if (!Number($('#feePaid').value)) $('#feePaid').value = chip.dataset.fee;
+                }
+                syncFeeChips();
+                onAnyChange();
+            });
+
+            /* editable institute name straight on the paper */
+            $('#pInstName').addEventListener('input', function () {
+                $('#instName').value = this.textContent.replace(/\s+/g, ' ').trim();
+                persist();
+                $('#pWatermarkText').textContent = $('#instName').value.toUpperCase();
+            });
+            $('#pInstName').addEventListener('blur', onAnyChange);
+            $('#pInstName').addEventListener('keydown', function (e) {
+                if (e.key === 'Enter') { e.preventDefault(); this.blur(); }
+            });
+
+            /* file inputs */
+            [['#fLogo', 'logoData', 420], ['#fPhoto', 'photoData', 480],
+            ['#fSeal', 'sealData', 420], ['#fSign', 'signData', 700]].forEach(function (m) {
+                const input = $(m[0]);
+                if (!input) return;
+                input.addEventListener('change', function (e) {
+                    readImage(e.target.files[0], m[2], function (data) {
+                        images[m[1]] = data;
+                        refreshThumbs();
+                        onAnyChange();
+                        toast('Image added.');
+                    });
+                    e.target.value = '';
+                });
+            });
+
+            $$('[data-clear]').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    images[btn.dataset.clear] = '';
+                    refreshThumbs();
+                    onAnyChange();
+                });
+            });
+
+            /* generic binding */
+            document.addEventListener('input', function (e) {
+                if (e.target.matches('[data-store]')) onAnyChange();
+            });
+            document.addEventListener('change', function (e) {
+                if (e.target.matches('[data-store]')) {
+                    if (e.target.id === 'feeTotal') syncFeeChips();
+                    onAnyChange();
+                }
+            });
+
+            window.addEventListener('resize', fitPaper);
+            window.addEventListener('beforeprint', prepareCopies);
+
+            /* ------------------------------------------------------------------
+               Boot
+            ------------------------------------------------------------------ */
+            function boot() {
+                $('#instTerms').value = DEFAULT_TERMS;
+                apply('inst', lsGet(K.inst, null));
+                apply('rcpt', lsGet(K.rcpt, null));
+
+                if (!$('#instTerms').value.trim()) $('#instTerms').value = DEFAULT_TERMS;
+                if (!$('#rDate').value) $('#rDate').value = todayISO();
+                if (!$('#rNo').value) $('#rNo').value = nextReceiptNo();
+                if (!$('#cDuration').value) syncCourseUi(true);
+
+                syncCourseUi(false);
+                syncFeeChips();
+                refreshThumbs();
+                renderHistory();
+                sizePad();
+                render();
+
+                /* the sheet grows once webfonts land — re-fit */
+                if (document.fonts && document.fonts.ready) {
+                    document.fonts.ready.then(fitPaper).catch(function () { });
+                }
+                setTimeout(fitPaper, 300);
+                window.addEventListener('load', function () { renderQr(); fitPaper(); });
+            }
+
+            let padResizeTimer = null;
+            window.addEventListener('resize', function () {
+                clearTimeout(padResizeTimer);
+                padResizeTimer = setTimeout(function () { if (!hasInk) sizePad(); }, 200);
+            });
+
+            boot();
+        })();
+    </script>
+</body>
+
+</html>
