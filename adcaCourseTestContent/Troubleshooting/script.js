@@ -27,7 +27,7 @@ const questionBank = [
         correctAnswer: "Closes an unresponsive application"
     },
     {
-        question: "Which tab in Task Manager shows CPU and memory usage?",
+        question: "Which tab in Task Manager shows graphs of CPU and memory usage?",
         options: ["Processes", "Performance", "Services", "Users"],
         correctAnswer: "Performance"
     },
@@ -242,7 +242,7 @@ const questionBank = [
         correctAnswer: "Overheating"
     },
     {
-        question: "Which Task Manager tab shows network usage?",
+        question: "Which Task Manager tab shows a graph of network usage?",
         options: ["Processes", "Performance", "App History", "Startup"],
         correctAnswer: "Performance"
     },
