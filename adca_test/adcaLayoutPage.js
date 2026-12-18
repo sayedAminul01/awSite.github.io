@@ -68,27 +68,27 @@ document.addEventListener('DOMContentLoaded', () => {
         },
         {
             id: 'test3',
-            title: 'Coming Soon',
+            title: 'Computer Networks Test',
             icon: 'fa-solid fa-network-wired',
-            postCount: 0,
+            postCount: 63,
             description: 'Computer networking test',
-            url: './tests/networking.html'
+            url: 'https://adca.alienweb.in/topic/computer-networks-mcq-test.html'
         },
         {
             id: 'test4',
-            title: 'Coming Soon',
+            title: 'Operating Systems Test',
             icon: 'fa-solid fa-microchip',
-            postCount: 0,
+            postCount: 58,
             description: 'Operating systems concepts',
-            url: './tests/operating-systems.html'
+            url: 'https://adca.alienweb.in/topic/operating-systems-mcq-test.html'
         },
         {
             id: 'test5',
-            title: 'Coming Soon',
+            title: 'Cyber Security Test',
             icon: 'fa-solid fa-shield-virus',
-            postCount: 0,
+            postCount: 50,
             description: 'Cyber security concepts',
-            url: './tests/cyber-security.html'
+            url: 'https://adca.alienweb.in/topic/cyber-security-and-it-mcq-test.html'
         },
         {
             id: 'test6',
