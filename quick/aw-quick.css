@@ -1,0 +1,63 @@
+/* Quick-access bar, "Find a test" list and related links. Every class starts with aw- . */
+.aw-bar,.aw-more,.aw-dialog{--aw-bg:#1b1d22;--aw-raise:#282b32;--aw-line:#3b3f49;--aw-text:#f2f3f5;--aw-dim:#b4b8c2;--aw-accent:#ff7a4d;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.4;text-align:left;box-sizing:border-box}
+.aw-bar *,.aw-more *,.aw-dialog *{box-sizing:border-box;transition:none}
+.aw-bar a,.aw-more a,.aw-dialog a{text-decoration:none}
+
+/* The bar sits at the top of the page and scrolls away, so it never covers an ad. */
+body{padding-top:48px}
+.aw-bar{position:absolute;top:0;left:0;right:0;height:48px;background:var(--aw-bg);color:var(--aw-text);z-index:50}
+.aw-bar-in{max-width:1100px;height:48px;margin:0 auto;padding:0 12px;display:flex;align-items:center;gap:4px}
+.aw-brand{color:var(--aw-text)!important;font-weight:700;font-size:17px;padding:12px 8px 12px 0;margin-right:auto}
+.aw-brand i{font-style:normal;color:var(--aw-accent)}
+.aw-link{color:var(--aw-text)!important;font-size:14px;font-weight:500;padding:14px 10px}
+.aw-find{color:#1b1d22!important;background:var(--aw-accent);font-size:14px;font-weight:650;padding:8px 14px;border-radius:8px;margin-left:6px;white-space:nowrap}
+.aw-link:hover,.aw-brand:hover{text-decoration:underline!important;text-underline-offset:4px}
+.aw-find:hover{background:#ff9470}
+.aw-bar a:focus-visible,.aw-more a:focus-visible,.aw-dialog a:focus-visible,.aw-dialog button:focus-visible,.aw-dialog input:focus-visible{outline:3px solid #8ab8ff;outline-offset:2px}
+@media(max-width:640px){.aw-wide{display:none}}
+
+/* Related links */
+.aw-slot{box-sizing:border-box;width:100%;max-width:48rem;margin:32px auto;padding:0 16px;position:relative;z-index:1}
+.aw-slot-card{padding:0}
+.aw-slot-hub{max-width:1200px}
+.aw-more{background:var(--aw-bg);color:var(--aw-text);border-radius:14px;padding:20px}
+.aw-h{margin:0 0 12px;font-size:17px;font-weight:650;color:var(--aw-text)}
+.aw-grid + .aw-h{margin-top:22px}
+.aw-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(min-width:800px){.aw-slot-hub .aw-grid{grid-template-columns:1fr 1fr 1fr}}
+.aw-card{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:60px;padding:10px 14px;border-radius:10px;background:var(--aw-raise);color:var(--aw-text)!important;border:1px solid transparent}
+.aw-card:hover{border-color:var(--aw-accent)}
+.aw-card b{font-size:15px;font-weight:600;color:inherit}
+.aw-card span{font-size:13px;color:var(--aw-dim)}
+.aw-tool{background:transparent;border-color:var(--aw-line)}
+
+/* Out of the way while a test is being taken */
+body:has(#quiz-screen:not(.hidden)) .aw-slot,
+body:has(#quizScreen.active) .aw-slot,
+body:has(#quizSection[style*="block"]) .aw-slot,
+body:has(#screen-quiz.active) .aw-slot{display:none}
+
+/* Fit each page layout */
+
+.quiz-container{flex-shrink:0;width:calc(100% - 40px);margin-top:32px}
+body > div.theme-toggle{top:60px}
+
+
+/* "Find a test" list */
+.aw-dialog{width:min(760px,calc(100vw - 24px));max-width:none;height:min(720px,calc(100vh - 48px));max-height:none;margin:auto;padding:0;border:0;border-radius:16px;background:var(--aw-bg);color:var(--aw-text);overflow:hidden}
+.aw-dialog::backdrop{background:rgba(0,0,0,.6)}
+.aw-dialog[open]{display:flex;flex-direction:column}
+.aw-top{display:flex;gap:10px;padding:14px;border-bottom:1px solid var(--aw-line)}
+.aw-top input{flex:1;min-width:0;height:44px;padding:0 14px;font:inherit;font-size:16px;color:var(--aw-text);background:var(--aw-raise);border:1px solid var(--aw-line);border-radius:10px;margin:0}
+.aw-top input::placeholder{color:var(--aw-dim);opacity:1}
+.aw-top button{height:44px;padding:0 14px;font:inherit;font-size:15px;font-weight:600;color:var(--aw-text);background:transparent;border:1px solid var(--aw-line);border-radius:10px;cursor:pointer;margin:0;width:auto}
+.aw-list{flex:1;overflow-y:auto;padding:16px 14px 24px;overscroll-behavior:contain}
+.aw-list .aw-grid{margin-bottom:22px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.aw-none{margin:8px 0 18px;color:var(--aw-dim)}
+@media(max-width:640px){
+  .aw-dialog{width:100vw;height:100vh;height:100dvh;border-radius:0}
+  .aw-list .aw-grid,.aw-grid{grid-template-columns:1fr 1fr}
+  .aw-card{padding:10px 12px}
+}
+@media(max-width:340px){.aw-list .aw-grid,.aw-grid{grid-template-columns:1fr}}
