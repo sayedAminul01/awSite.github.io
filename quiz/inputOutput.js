@@ -31,7 +31,7 @@ const questions = [
     },
     {
         question: "Which device can both input and output data?",
-        options: ["Hard Drive", "Printer", "Monitor", "Touch Screen"],
+        options: ["Scanner", "Printer", "Monitor", "Touch Screen"],
         correctAnswer: 3
     },
     {
@@ -191,7 +191,7 @@ const questions = [
     },
     {
         question: "Which of the following devices is used for processing data?",
-        options: ["RAM", "Mouse", "Speaker", "Monitor"],
+        options: ["CPU", "Mouse", "Speaker", "Monitor"],
         correctAnswer: 0
     },
     {

@@ -116,7 +116,7 @@ const questions = [
     },
     {
         question: "What does the acronym 'DLP' stand for in cybersecurity?",
-        options: ["Data Loss Prevention", "Data Leakage Prevention", "Digital Loss Prevention", "Data Leakage Protocol"],
+        options: ["Data Loss Prevention", "Data Level Protection", "Digital Loss Prevention", "Data Leakage Protocol"],
         correctAnswer: 0
     },
     {
@@ -186,7 +186,7 @@ const questions = [
     },
     {
         question: "Which of the following is a characteristic of a mobile application?",
-        options: ["Designed for mobile devices", "Requires internet access", "Can be downloaded from an app store", "All of the above"],
+        options: ["Designed for mobile devices", "Can use phone features such as the camera", "Can be downloaded from an app store", "All of the above"],
         correctAnswer: 3
     },
     {
@@ -232,7 +232,7 @@ const questions = [
     {
         question: "Which of the following is a common programming language for web development?",
         options: ["JavaScript", "HTML", "CSS", "All of the above"],
-        correctAnswer: 3
+        correctAnswer: 0
     },
     {
         question: "What does the acronym 'WIFI' stand for?",

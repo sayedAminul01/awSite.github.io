@@ -171,7 +171,7 @@ const questions = [
         },
         {
             question: "Which of the following is a permanent storage device?",
-            options: ["RAM", "ROM", "Hard Disk", "Cache"],
+            options: ["RAM", "Registers", "Hard Disk", "Cache"],
             correctAnswer: 2
         },
         {

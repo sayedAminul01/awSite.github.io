@@ -14,7 +14,7 @@ const questions = [
     // Group 3 (9-12)
     { question: "What does the command 'df' display?", options: ["File contents", "Process list", "Disk usage", "Memory usage"], correctAnswer: 2 },
     { question: "What does the 'ps' command do?", options: ["Lists processes", "Changes permissions", "Shows directories", "Pings servers"], correctAnswer: 0 },
-    { question: "Which command compares two files?", options: ["cmp", "diff", "comm", "fc"], correctAnswer: 0 },
+    { question: "Which command compares two files?", options: ["cmp", "sort", "cut", "fc"], correctAnswer: 0 },
     { question: "Which command renames a file?", options: ["cp", "mv", "ls", "rm"], correctAnswer: 1 },
 
     // Group 4 (13-16)
@@ -31,8 +31,8 @@ const questions = [
 
     // Group 6 (21-24)
     { question: "What is the root user's home directory?", options: ["/home/root", "/usr/root", "/etc/root", "/root"], correctAnswer: 3 },
-    { question: "Which command displays network configuration?", options: ["ifconfig", "netstat", "route", "ip"], correctAnswer: 0 },
-    { question: "How do you search for a file in Linux?", options: ["search", "locate", "grep", "find"], correctAnswer: 3 },
+    { question: "Which command displays network configuration?", options: ["ifconfig", "netstat", "route", "ls"], correctAnswer: 0 },
+    { question: "How do you search for a file in Linux?", options: ["search", "lookup", "grep", "find"], correctAnswer: 3 },
     { question: "Which command lists open files?", options: ["openfiles", "files", "lsof", "psf"], correctAnswer: 2 },
 
     // Group 7 (25-28)
@@ -60,14 +60,14 @@ const questions = [
     { question: "What is swap space used for?", options: ["File storage", "Temp files", "Virtual memory", "Log files"], correctAnswer: 2 },
 
     // Group 11 (41-44)
-    { question: "Which command shows process memory usage?", options: ["free", "top", "ps", "mem"], correctAnswer: 1 },
+    { question: "Which command shows process memory usage?", options: ["free", "top", "pwd", "mem"], correctAnswer: 1 },
     { question: "What clears the terminal screen?", options: ["cls", "clear", "clean", "clscreen"], correctAnswer: 1 },
     { question: "Which command shows file end?", options: ["end", "last", "tail", "EOF"], correctAnswer: 2 },
     { question: "What does 'man' command provide?", options: ["Management", "Maintenance", "Manifesto", "Manual"], correctAnswer: 3 },
 
     // Group 12 (45-48)
     { question: "What does 'passwd' command do?", options: ["Show password", "Change password", "Remove password", "List passwords"], correctAnswer: 1 },
-    { question: "What compresses files in Linux?", options: ["compress", "zip", "archive", "gzip"], correctAnswer: 3 },
+    { question: "What compresses files in Linux?", options: ["list", "mount", "archive", "gzip"], correctAnswer: 3 },
     { question: "Which key combination ends process?", options: ["Ctrl+X", "Ctrl+D", "Ctrl+C", "Ctrl+Z"], correctAnswer: 2 },
     { question: "Which command shows directory structure?", options: ["tree", "dir", "ls", "show"], correctAnswer: 0 },
 
@@ -86,7 +86,7 @@ const questions = [
     // Group 15 (57-60)
     { question: "Which command shows USB devices?", options: ["lsusb", "usb", "devices", "show"], correctAnswer: 0 },
     { question: "What does 'adduser' do?", options: ["Delete user", "Create user", "Modify user", "Show user"], correctAnswer: 1 },
-    { question: "Which command creates archives?", options: ["zip", "compress", "tar", "archive"], correctAnswer: 2 },
+    { question: "Which command creates archives?", options: ["cat", "compress", "tar", "archive"], correctAnswer: 2 },
     { question: "What does 'uniq' command show?", options: ["All lines", "Sort lines", "Count lines", "Unique lines"], correctAnswer: 3 },
     { question: "What does 'head' command show?", options: ["Last lines", "First lines", "Middle lines", "All lines"], correctAnswer: 1 },
 
@@ -98,7 +98,7 @@ const questions = [
     { question: "What does 'chgrp' change?", options: ["User access", "File access", "Time access", "Group access"], correctAnswer: 3 },
     { question: "Which command shows PCI devices?", options: ["lspci", "pci", "devices", "hardware"], correctAnswer: 0 },
     { question: "Which command shows environment?", options: ["show", "vars", "env", "system"], correctAnswer: 2 },
-    { question: "What does 'killall' affect?", options: ["One process", "Some processes", "Few processes", "All processes"], correctAnswer: 3 },
+    { question: "What does 'killall' affect?", options: ["One process", "Some processes", "Few processes", "All processes with the given name"], correctAnswer: 3 },
 
     // Group 18 (69-72)
     { question: "What does 'umount' do?", options: ["Create mount", "Unmount filesystem", "Show mounts", "List mounts"], correctAnswer: 1 },
@@ -115,7 +115,7 @@ const questions = [
 
     // Group 20 (77-80)
     { question: "What does 'sort' do?", options: ["Count lines", "Sort lines", "Delete lines", "Copy lines"], correctAnswer: 1 },
-    { question: "Which signal terminates process?", options: ["SIGTERM", "SIGKILL", "SIGSTOP", "SIGCONT"], correctAnswer: 0 },
+    { question: "Which signal terminates process?", options: ["SIGTERM", "SIGCHLD", "SIGSTOP", "SIGCONT"], correctAnswer: 0 },
     { question: "Which command shows load average?", options: ["load", "average", "uptime", "system"], correctAnswer: 2 },
     { question: "What does 'nl' command do?", options: ["New line", "Next line", "Null line", "Number lines"], correctAnswer: 3 },
 
@@ -137,7 +137,7 @@ const questions = [
     { question: "Which command shows shared memory?", options: ["memory", "shared", "ipcs", "show"], correctAnswer: 2 },
     { question: "What does 'expand' command do?", options: ["Compress text", "Delete spaces", "Remove tabs", "Convert tabs"], correctAnswer: 3 },
 
-    { question: "Which command creates backup?", options: ["copy", "save", "backup", "archive"], correctAnswer: 2 },
+    { question: "Which command creates backup?", options: ["copy", "save", "rsync", "archive"], correctAnswer: 2 },
     { question: "What does 'basename' show?", options: ["Directory name", "File name", "Full path", "Link name"], correctAnswer: 1 },
     { question: "Which command shows system messages?", options: ["dmesg", "messages", "syslog", "log"], correctAnswer: 0 },
 

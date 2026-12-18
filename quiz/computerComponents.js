@@ -12,7 +12,7 @@ const questions = [
     { question: "What connects the CPU to the other components of the computer?", options: ["Backplane", "Bus", "Cache", "ROM"], correctAnswer: 1 },
     { question: "Which component is a temporary storage area for data currently in use?", options: ["ROM", "SSD", "HDD", "RAM"], correctAnswer: 3 },
     { question: "What is the primary function of a power supply unit?", options: ["To store data", "To manage processes", "To convert AC to DC power", "To interface with peripherals"], correctAnswer: 2 },
-    { question: "Which component helps improve the performance of the CPU?", options: ["GPU", "HDD", "RAM", "Power Supply"], correctAnswer: 0 },
+    { question: "Which component helps improve the performance of the CPU?", options: ["Cache Memory", "HDD", "Monitor", "Power Supply"], correctAnswer: 0 },
     { question: "What type of software is used to operate computer hardware?", options: ["Application Software", "System Software", "Utility Software", "Network Software"], correctAnswer: 1 },
     { question: "Which component is not considered a basic part of a computer system?", options: ["CPU", "Motherboard", "Monitor", "Scanner"], correctAnswer: 3 },
     { question: "What is the purpose of a GPU?", options: ["To handle graphics processing", "To perform calculations", "To store data", "To connect devices"], correctAnswer: 0 },
