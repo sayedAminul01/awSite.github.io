@@ -8,7 +8,7 @@ const tallyL3Question = [
 },
 {
     question: "Which version of Tally is widely used in India?",
-    options: ["Tally 5.4", "Tally 7.2", "Tally ERP 9", "Tally Prime"],
+    options: ["Tally 5.4", "Tally 7.2", "Tally ERP 9", "Tally 4.5"],
     correct: 2
 },
 {

@@ -28,7 +28,7 @@ const tallyL2Question = [
 },
 {
     question: "Which Tally feature shows earnings vs. expenses together?",
-    options: ["Trial Balance", "Ledger Creation", "Voucher Entry", "Gateway of Tally"],
+    options: ["Profit & Loss Account", "Ledger Creation", "Voucher Entry", "Gateway of Tally"],
     correct: 0
 },
 {
