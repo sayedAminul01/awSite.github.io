@@ -28,7 +28,7 @@ const generation2 = [
 },
 {
     question: "Which of these was introduced in third generation computers?",
-    options: ["Optical fiber", "High-level languages like COBOL and FORTRAN", "Parallel processing", "Nanotechnology"],
+    options: ["Optical fiber", "Integrated Circuits (ICs)", "Parallel processing", "Nanotechnology"],
     correct: 1
 },
 {

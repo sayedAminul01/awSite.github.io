@@ -50,7 +50,7 @@ const generation4 = [
   },
   {
     question: "Which of these was introduced in third generation computers?",
-    options: ["Optical fiber", "High-level languages like COBOL and FORTRAN", "Parallel processing", "Nanotechnology"],
+    options: ["Optical fiber", "Integrated Circuits (ICs)", "Parallel processing", "Nanotechnology"],
     correct: 1
   },
   {
@@ -79,17 +79,17 @@ const generation4 = [
     correct: 0
   },
   {
-    question: "NEW: Which generation of computers first made use of networking and distributed systems?",
-    options: ["Second Generation", "Third Generation", "Fourth Generation", "Fifth Generation"],
-    correct: 3
-  },
-  {
-    question: "NEW: Which generation saw the rise of GUI-based operating systems like Windows?",
+    question: "Which generation of computers first made use of networking and distributed systems?",
     options: ["Second Generation", "Third Generation", "Fourth Generation", "Fifth Generation"],
     correct: 2
   },
   {
-    question: "NEW: Which generation of computers introduced laptops and portable devices for the first time?",
+    question: "Which generation saw the rise of GUI-based operating systems like Windows?",
+    options: ["Second Generation", "Third Generation", "Fourth Generation", "Fifth Generation"],
+    correct: 2
+  },
+  {
+    question: "Which generation of computers introduced laptops and portable devices for the first time?",
     options: ["First Generation", "Second Generation", "Third Generation", "Fourth Generation"],
     correct: 3
   },
