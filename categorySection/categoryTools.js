@@ -34,14 +34,6 @@ document.addEventListener('DOMContentLoaded', () => {
             description: 'Loan_Tools',
             url: 'https://todo.alienweb.in/'
         },
-        {
-            id: 'online-resources',
-            title: 'Server Issues',
-            icon: 'fa-solid fa-server',
-            postCount: "prank your friends with a server issues 😁",
-            description: 'Free online learning platforms',
-            url: 'otherTools/serverIssues.html'
-        },
         // {
         //     id: 'collaboration-tools',
         //     title: 'Collaboration Tools',
