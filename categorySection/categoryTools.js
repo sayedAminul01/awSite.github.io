@@ -26,14 +26,6 @@ document.addEventListener('DOMContentLoaded', () => {
             description: 'tools',
             url: 'https://sayedaminul01.github.io/VocationalReceipt/'
         },
-        {
-            id: 'todo list',
-            title: 'todo list',
-            icon: 'fa-solid fa-list-check',
-            postCount: "A smart to-do list tool designed to simplify your life. Plan tasks, set priorities, and achieve more every day.",
-            description: 'Loan_Tools',
-            url: 'https://todo.alienweb.in/'
-        },
         // {
         //     id: 'collaboration-tools',
         //     title: 'Collaboration Tools',
